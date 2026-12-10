@@ -149,7 +149,7 @@
     const pack = currentPack();
     document.getElementById('aircraftName').textContent = pack ? pack.name : 'Choose an aircraft';
     document.getElementById('aircraftVariant').textContent = pack ? (pack.variant || '') : '';
-    document.title = pack ? `${pack.name} · Kneeboard` : 'Kneeboard';
+    document.title = pack ? `${pack.name} – Kneeboard` : 'Kneeboard';
   }
 
   /* ---------- Views ---------- */
@@ -175,7 +175,7 @@
         <div class="flight-progress">
           <div style="flex:1">
             <div class="flight-progress__label" id="flightLabel">This flight</div>
-            <div class="flight-progress__value">${done} of ${total} items · ${pct}%</div>
+            <div class="flight-progress__value"><span>${done} of ${total} items</span><span class="flight-progress__pct">${pct}%</span></div>
             <div class="meter" role="progressbar" aria-labelledby="flightLabel" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-valuetext="${done} of ${total} items checked"><span style="width:${pct}%"></span></div>
           </div>
         </div>
@@ -312,7 +312,7 @@
   function refreshPhase(pack, phase, next, idx) {
     const s = phaseStats(pack, phase);
     const done = progressFor(pack.id, phase.id);
-    document.getElementById('phaseCount').textContent = `Phase ${idx + 1} of ${pack.phases.length} · ${s.done}/${s.total} checked`;
+    document.getElementById('phaseCount').innerHTML = `<span>Phase ${idx + 1} of ${pack.phases.length}</span><span>${s.done}/${s.total} checked</span>`;
     document.getElementById('phaseMeter').style.width = `${s.total ? (s.done / s.total) * 100 : 0}%`;
 
     const ids = checkable(phase);
@@ -416,7 +416,8 @@
                   <input type="radio" name="aircraft" value="${esc(id)}" ${state.aircraftId === id ? 'checked' : ''}>
                   <span class="choice__text">
                     <span class="choice__title">${esc(p.name)}</span>
-                    <span class="choice__sub">${esc([p.variant, imported ? 'Added by you' : 'Built in'].filter(Boolean).join(' · '))}</span>
+                    <span class="choice__sub">${esc(p.variant || '')}</span>
+                    <span class="choice__meta">${imported ? 'Added by you' : 'Built in'}</span>
                   </span>
                 </label>
                 ${imported ? `<button type="button" class="icon-button icon-button--outlined" data-remove="${esc(id)}" aria-label="Remove ${esc(p.name)}">${icon('trash')}</button>` : ''}
