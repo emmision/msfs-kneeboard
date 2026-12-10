@@ -1,11 +1,11 @@
 /* Offline cache. Bump VERSION on every release so phones pick up changes. */
-const VERSION = 'kb-2026-12-10-4';
+const VERSION = 'kb-2026-12-10-5';
 const ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'fonts/b612-latin-400-normal.woff2', 'fonts/b612-latin-700-normal.woff2',
   'fonts/b612-mono-latin-400-normal.woff2', 'fonts/b612-mono-latin-700-normal.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
-  'aircraft/index.json', 'aircraft/TEMPLATE.json', 'aircraft/b38m-asobo.json'
+  'aircraft/index.json', 'aircraft/TEMPLATE.json', 'aircraft/b38m-asobo.json', 'aircraft/cj4-wt.json'
 ];
 
 self.addEventListener('install', (e) => {
