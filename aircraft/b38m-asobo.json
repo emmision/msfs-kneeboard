@@ -249,7 +249,7 @@
           "c": "TAKEOFF REF",
           "r": "Flaps, CG / trim, V-speeds selected EXEC",
           "n": "Flaps 5 is a common default. Enter CG to get the TRIM value. Select V1, VR, V2 so the bugs appear on the PFD.",
-          "sim": "If TRIM stays blank, enter the CG manually: the EFB may not send weight and balance. As a fallback, about 5 units suits a mid CG with flaps 5 (verify against the green band)."
+          "sim": "If TRIM stays blank, enter the CG yourself. The EFB may not send weight and balance to the FMC."
         },
         {
           "h": "MCP"
