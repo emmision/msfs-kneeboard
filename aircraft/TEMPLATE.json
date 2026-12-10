@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "my-aircraft",
+  "name": "Aircraft name",
+  "variant": "Developer, MSFS 2024",
+  "icao": "XXXX",
+  "updated": "2026-12-10",
+  "summary": "One sentence on what these checklists cover.",
+  "disclaimer": "For flight simulation only.",
+  "phases": [
+    {
+      "id": "before-start",
+      "title": "Before start",
+      "group": "Ground",
+      "items": [
+        { "h": "Flow" },
+        { "c": "Battery", "r": "ON", "n": "Optional supporting note." },
+        { "c": "Beacon", "r": "ON", "sim": "Optional note about how the sim behaves." },
+        { "warn": "Optional caution box." },
+        { "h": "Before start checklist", "checklist": true },
+        { "c": "Fuel quantity", "r": "Checked" }
+      ]
+    }
+  ],
+  "reference": [
+    { "title": "Speeds", "note": "Optional note under the table.", "rows": [["Vr", "85 kt"], ["Approach", "90 kt"]] }
+  ],
+  "notes": [
+    { "title": "Sim quirks", "items": ["One tip per line."] }
+  ]
+}
