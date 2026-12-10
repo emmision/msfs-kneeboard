@@ -13,24 +13,78 @@
       "title": "Power up",
       "group": "Ground",
       "items": [
-        { "h": "Safety checks" },
-        { "c": "Parking brake", "r": "SET" },
-        { "c": "Engine start levers", "r": "CUTOFF" },
-        { "c": "Landing gear lever", "r": "DN" },
-        { "c": "Flap lever", "r": "Agrees with flap position" },
-        { "c": "Speedbrake lever", "r": "DOWN detent" },
-        { "h": "Electrical" },
-        { "c": "BATTERY switch", "r": "ON, guard closed" },
-        { "c": "STANDBY POWER switch", "r": "AUTO" },
-        { "c": "Ground power", "r": "ON if GRD POWER AVAILABLE is lit", "sim": "Some users report ground power inoperative. If it won't connect, stay on battery and start the APU straight away so the battery doesn't drain." },
-        { "c": "Emergency exit lights", "r": "ARMED, guard closed" },
-        { "c": "POSITION lights", "r": "ON" },
-        { "h": "IRS" },
-        { "c": "IRS mode selectors (L and R)", "r": "NAV", "n": "ON DC lights briefly, then ALIGN lights. Enter position on POS INIT if prompted." },
-        { "h": "APU" },
-        { "c": "APU switch", "r": "START, release to ON", "n": "Wait for the blue APU GEN OFF BUS light." },
-        { "c": "APU GEN switches (1 and 2)", "r": "ON", "n": "Check no TRANSFER BUS OFF lights. Ground power can now be disconnected." },
-        { "c": "Displays", "r": "Powered and readable" }
+        {
+          "h": "Safety checks"
+        },
+        {
+          "c": "Parking brake",
+          "r": "SET"
+        },
+        {
+          "c": "Engine start levers",
+          "r": "CUTOFF"
+        },
+        {
+          "c": "Landing gear lever",
+          "r": "DN"
+        },
+        {
+          "c": "Flap lever",
+          "r": "Agrees with flap position"
+        },
+        {
+          "c": "Speedbrake lever",
+          "r": "DOWN detent"
+        },
+        {
+          "h": "Electrical"
+        },
+        {
+          "c": "BATTERY switch",
+          "r": "ON, guard closed"
+        },
+        {
+          "c": "STANDBY POWER switch",
+          "r": "AUTO"
+        },
+        {
+          "c": "Ground power",
+          "r": "ON if GRD POWER AVAILABLE is lit",
+          "sim": "Some users report ground power inoperative. If it won't connect, stay on battery and start the APU straight away so the battery doesn't drain."
+        },
+        {
+          "c": "Emergency exit lights",
+          "r": "ARMED, guard closed"
+        },
+        {
+          "c": "POSITION lights",
+          "r": "ON"
+        },
+        {
+          "h": "IRS"
+        },
+        {
+          "c": "IRS mode selectors (L and R)",
+          "r": "NAV",
+          "n": "ON DC lights briefly, then ALIGN lights. Enter position on POS INIT if prompted."
+        },
+        {
+          "h": "APU"
+        },
+        {
+          "c": "APU switch",
+          "r": "START, release to ON",
+          "n": "Wait for the blue APU GEN OFF BUS light. On ground power you can delay this to Before start, but the APU must be running before engine start."
+        },
+        {
+          "c": "APU GEN switches (1 and 2)",
+          "r": "ON",
+          "n": "Check no TRANSFER BUS OFF lights. Ground power can now be disconnected."
+        },
+        {
+          "c": "Displays",
+          "r": "Powered and readable"
+        }
       ]
     },
     {
@@ -38,30 +92,103 @@
       "title": "Cockpit preparation",
       "group": "Ground",
       "items": [
-        { "h": "Overhead panel, top to bottom" },
-        { "c": "Fuel pumps (FWD and AFT, L and R)", "r": "ON" },
-        { "c": "CTR tank pumps", "r": "ON only if centre tank has fuel", "n": "Boeing: centre pumps on when centre tank holds more than about 453 kg / 1,000 lb." },
-        { "c": "Engine hydraulic pumps (ENG 1 and 2)", "r": "ON" },
-        { "c": "Electric hydraulic pumps (ELEC 1 and 2)", "r": "OFF for now" },
-        { "c": "Window heat", "r": "ON" },
-        { "c": "Probe heat", "r": "AUTO / OFF until after start" },
-        { "c": "Wing and engine anti-ice", "r": "OFF" },
-        { "c": "Recirculation fans", "r": "AUTO" },
-        { "c": "Packs", "r": "AUTO" },
-        { "c": "Isolation valve", "r": "AUTO" },
-        { "c": "Engine bleeds (1 and 2)", "r": "ON" },
-        { "c": "APU bleed", "r": "ON" },
-        { "c": "Pressurisation mode", "r": "AUTO" },
-        { "c": "FLT ALT", "r": "Set cruise altitude" },
-        { "c": "LAND ALT", "r": "Set destination elevation" },
-        { "c": "Seat belt and no smoking signs", "r": "ON / AUTO" },
-        { "h": "Glareshield and panels" },
-        { "c": "Flight directors", "r": "Captain ON first, then F/O ON", "n": "Captain first makes the left FD the master." },
-        { "c": "Autothrottle ARM switch", "r": "ARM" },
-        { "c": "Altimeters (both + standby)", "r": "Set local QNH" },
-        { "c": "Minimums", "r": "Set for departure return" },
-        { "c": "Transponder", "r": "Code set, mode STBY", "sim": "Early versions could not set the squawk directly. Filing IFR through in-sim ATC sets it automatically." },
-        { "c": "COM / NAV radios", "r": "Set" }
+        {
+          "h": "Overhead panel, top to bottom"
+        },
+        {
+          "c": "Fuel pumps (FWD and AFT, L and R)",
+          "r": "ON"
+        },
+        {
+          "c": "CTR tank pumps",
+          "r": "ON only if centre tank has fuel",
+          "n": "Boeing: centre pumps on when centre tank holds more than about 453 kg / 1,000 lb."
+        },
+        {
+          "c": "Engine hydraulic pumps (ENG 1 and 2)",
+          "r": "ON"
+        },
+        {
+          "c": "Electric hydraulic pumps (ELEC 1 and 2)",
+          "r": "OFF for now"
+        },
+        {
+          "c": "Window heat",
+          "r": "ON"
+        },
+        {
+          "c": "Probe heat",
+          "r": "AUTO / OFF until after start"
+        },
+        {
+          "c": "Wing and engine anti-ice",
+          "r": "OFF"
+        },
+        {
+          "c": "Recirculation fans",
+          "r": "AUTO"
+        },
+        {
+          "c": "Packs",
+          "r": "AUTO"
+        },
+        {
+          "c": "Isolation valve",
+          "r": "AUTO"
+        },
+        {
+          "c": "Engine bleeds (1 and 2)",
+          "r": "ON"
+        },
+        {
+          "c": "APU bleed",
+          "r": "ON"
+        },
+        {
+          "c": "Pressurisation mode",
+          "r": "AUTO"
+        },
+        {
+          "c": "FLT ALT",
+          "r": "Set cruise altitude"
+        },
+        {
+          "c": "LAND ALT",
+          "r": "Set destination elevation"
+        },
+        {
+          "c": "Seat belt and no smoking signs",
+          "r": "ON / AUTO"
+        },
+        {
+          "h": "Glareshield and panels"
+        },
+        {
+          "c": "Flight directors",
+          "r": "Captain ON first, then F/O ON",
+          "n": "Captain first makes the left FD the master."
+        },
+        {
+          "c": "Autothrottle ARM switch",
+          "r": "ARM"
+        },
+        {
+          "c": "Altimeters (both + standby)",
+          "r": "Set local QNH"
+        },
+        {
+          "c": "Minimums",
+          "r": "Set for departure return"
+        },
+        {
+          "c": "Transponder",
+          "r": "Code set, mode STBY",
+          "sim": "Early versions could not set the squawk directly. Filing IFR through in-sim ATC sets it automatically."
+        },
+        {
+          "c": "COM / NAV radios",
+          "r": "Set"
+        }
       ]
     },
     {
@@ -69,24 +196,81 @@
       "title": "EFB and FMC setup",
       "group": "Ground",
       "items": [
-        { "h": "EFB" },
-        { "c": "Flight plan", "r": "Load SimBrief OFP or build in EFB", "sim": "SimBrief import is more reliable than the default EFB planner. Default EFB fuel figures have been reported as low." },
-        { "c": "Fuel and payload", "r": "Set from OFP" },
-        { "c": "Send to avionics", "r": "SENT", "sim": "Only the route may transfer. Check weights, fuel and flight number on the CDU." },
-        { "h": "CDU, in order" },
-        { "c": "IDENT", "r": "Model and nav data valid" },
-        { "c": "POS INIT", "r": "IRS position set (GPS or gate)" },
-        { "c": "RTE", "r": "Origin, destination, flight no., route ACTIVATE then EXEC" },
-        { "c": "DEP/ARR", "r": "Departure runway, SID, transition EXEC" },
-        { "c": "LEGS", "r": "No discontinuities, constraints checked", "sim": "Gaps often appear after inserting a SID or STAR. Clear them or LNAV may drop out." },
-        { "c": "PERF INIT", "r": "ZFW, fuel, reserves, cost index, CRZ ALT, trans alt EXEC" },
-        { "c": "N1 LIMIT", "r": "Derate / assumed temp as planned" },
-        { "c": "TAKEOFF REF", "r": "Flaps, CG / trim, V-speeds selected EXEC", "n": "Flaps 5 is a common default. Select V1, VR, V2 so the bugs appear on the PFD." },
-        { "h": "MCP" },
-        { "c": "IAS/MACH window", "r": "V2" },
-        { "c": "Heading", "r": "Runway heading" },
-        { "c": "Altitude", "r": "Initial cleared altitude", "n": "VNAV will not climb above the MCP altitude." },
-        { "c": "LNAV and VNAV", "r": "ARM (route valid)", "sim": "Arm them only once the route and performance pages are complete." }
+        {
+          "h": "EFB"
+        },
+        {
+          "c": "Flight plan",
+          "r": "Load SimBrief OFP or build in EFB",
+          "sim": "SimBrief import is more reliable than the default EFB planner. Default EFB fuel figures have been reported as low."
+        },
+        {
+          "c": "Fuel and payload",
+          "r": "Set from OFP"
+        },
+        {
+          "c": "Send to avionics",
+          "r": "SENT",
+          "sim": "Only the route may transfer. Check weights, fuel and flight number on the CDU."
+        },
+        {
+          "h": "CDU, in order"
+        },
+        {
+          "c": "IDENT",
+          "r": "Model and nav data valid"
+        },
+        {
+          "c": "POS INIT",
+          "r": "IRS position set (GPS or gate)"
+        },
+        {
+          "c": "RTE",
+          "r": "Origin, destination, flight no., route ACTIVATE then EXEC"
+        },
+        {
+          "c": "DEP/ARR",
+          "r": "Departure runway, SID, transition EXEC"
+        },
+        {
+          "c": "LEGS",
+          "r": "No discontinuities, constraints checked",
+          "sim": "Gaps often appear after inserting a SID or STAR. Clear them or LNAV may drop out."
+        },
+        {
+          "c": "PERF INIT",
+          "r": "ZFW, fuel, reserves, cost index, CRZ ALT, trans alt EXEC"
+        },
+        {
+          "c": "N1 LIMIT",
+          "r": "Derate / assumed temp as planned"
+        },
+        {
+          "c": "TAKEOFF REF",
+          "r": "Flaps, CG / trim, V-speeds selected EXEC",
+          "n": "Flaps 5 is a common default. Select V1, VR, V2 so the bugs appear on the PFD."
+        },
+        {
+          "h": "MCP"
+        },
+        {
+          "c": "IAS/MACH window",
+          "r": "V2"
+        },
+        {
+          "c": "Heading",
+          "r": "Runway heading"
+        },
+        {
+          "c": "Altitude",
+          "r": "Initial cleared altitude",
+          "n": "VNAV will not climb above the MCP altitude."
+        },
+        {
+          "c": "LNAV and VNAV",
+          "r": "ARM (route valid)",
+          "sim": "Arm them only once the route and performance pages are complete."
+        }
       ]
     },
     {
@@ -94,25 +278,88 @@
       "title": "Before start",
       "group": "Ground",
       "items": [
-        { "h": "Flow" },
-        { "c": "Doors and ground equipment", "r": "Closed / removed (EFB ground services)" },
-        { "c": "Electric hydraulic pumps (ELEC 1 and 2)", "r": "ON, pressure normal" },
-        { "c": "ANTI-COLLISION light", "r": "ON" },
-        { "c": "Stabiliser trim", "r": "Set takeoff units from TAKEOFF REF" },
-        { "c": "Packs", "r": "OFF for engine start", "n": "More bleed air for the starters." },
-        { "c": "APU bleed", "r": "ON, duct pressure adequate" },
-        { "c": "Pushback", "r": "Requested, parking brake per tug" },
-        { "h": "Before start checklist", "checklist": true },
-        { "c": "Flight deck door", "r": "Closed and locked" },
-        { "c": "Fuel", "r": "___ kg, pumps ON" },
-        { "c": "Passenger signs", "r": "SET" },
-        { "c": "Windows", "r": "Locked" },
-        { "c": "MCP", "r": "V2 ___, HDG ___, ALT ___" },
-        { "c": "Takeoff speeds", "r": "V1 ___, VR ___, V2 ___" },
-        { "c": "CDU preflight", "r": "Completed" },
-        { "c": "Rudder and aileron trim", "r": "Free and 0" },
-        { "c": "Taxi and takeoff briefing", "r": "Completed" },
-        { "c": "Anti-collision light", "r": "ON" }
+        {
+          "h": "Flow"
+        },
+        {
+          "c": "Doors and ground equipment",
+          "r": "Closed / removed (EFB ground services)"
+        },
+        {
+          "c": "Electric hydraulic pumps (ELEC 1 and 2)",
+          "r": "ON, pressure normal"
+        },
+        {
+          "c": "ANTI-COLLISION light",
+          "r": "ON"
+        },
+        {
+          "c": "Stabiliser trim",
+          "r": "Set takeoff units from TAKEOFF REF"
+        },
+        {
+          "c": "APU",
+          "r": "RUNNING, APU GEN 1 and 2 ON BUS",
+          "n": "Needed for bleed air to start the engines. If you stayed on ground power, start it now: APU switch START, release to ON, wait for APU GEN OFF BUS, then both APU GEN switches ON.",
+          "sim": "Ground power alone can't start the engines, and some users report ground power inoperative in this model."
+        },
+        {
+          "c": "Packs",
+          "r": "OFF for engine start",
+          "n": "More bleed air for the starters."
+        },
+        {
+          "c": "APU bleed",
+          "r": "ON, duct pressure adequate"
+        },
+        {
+          "c": "Pushback",
+          "r": "Requested, parking brake per tug"
+        },
+        {
+          "h": "Before start checklist",
+          "checklist": true
+        },
+        {
+          "c": "Flight deck door",
+          "r": "Closed and locked"
+        },
+        {
+          "c": "Fuel",
+          "r": "___ kg, pumps ON"
+        },
+        {
+          "c": "Passenger signs",
+          "r": "SET"
+        },
+        {
+          "c": "Windows",
+          "r": "Locked"
+        },
+        {
+          "c": "MCP",
+          "r": "V2 ___, HDG ___, ALT ___"
+        },
+        {
+          "c": "Takeoff speeds",
+          "r": "V1 ___, VR ___, V2 ___"
+        },
+        {
+          "c": "CDU preflight",
+          "r": "Completed"
+        },
+        {
+          "c": "Rudder and aileron trim",
+          "r": "Free and 0"
+        },
+        {
+          "c": "Taxi and takeoff briefing",
+          "r": "Completed"
+        },
+        {
+          "c": "Anti-collision light",
+          "r": "ON"
+        }
       ]
     },
     {
@@ -120,21 +367,62 @@
       "title": "Engine start",
       "group": "Ground",
       "items": [
-        { "n": "Start engine 2 first, then engine 1." },
-        { "h": "Engine 2" },
-        { "c": "ENGINE START switch 2", "r": "GRD", "n": "Check N2 rising and oil pressure rising." },
-        { "c": "At 25% N2 (or max motoring, min 20%)", "r": "Start lever 2 to IDLE" },
-        { "c": "Fuel flow, EGT", "r": "Fuel flow, then EGT rise (light-off)" },
-        { "c": "Start switch 2", "r": "Returns to OFF at starter cutout" },
-        { "c": "Engine 2 indications", "r": "Stable at idle" },
-        { "h": "Engine 1" },
-        { "c": "ENGINE START switch 1", "r": "GRD" },
-        { "c": "At 25% N2 (or max motoring, min 20%)", "r": "Start lever 1 to IDLE" },
-        { "c": "Fuel flow, EGT", "r": "Light-off normal" },
-        { "c": "Start switch 1", "r": "Returns to OFF" },
-        { "c": "Engine 1 indications", "r": "Stable at idle" },
-        { "warn": "If N2 hangs around 24% and the engine won't light, move the start lever to CUTOFF, let it spool down, then retry with APU bleed ON and packs OFF. Users have reported this in cold weather (below about 6°C) after Sim Update 2. It was marked fixed, but later posts still report it." },
-        { "sim": "Start levers or switches that snap back usually mean a duplicate controller binding, or piloting assistance is controlling the aircraft." }
+        {
+          "n": "Start engine 2 first, then engine 1."
+        },
+        {
+          "h": "Engine 2"
+        },
+        {
+          "c": "ENGINE START switch 2",
+          "r": "GRD",
+          "n": "Check N2 rising and oil pressure rising."
+        },
+        {
+          "c": "At 25% N2 (or max motoring, min 20%)",
+          "r": "Start lever 2 to IDLE"
+        },
+        {
+          "c": "Fuel flow, EGT",
+          "r": "Fuel flow, then EGT rise (light-off)"
+        },
+        {
+          "c": "Start switch 2",
+          "r": "Returns to OFF at starter cutout"
+        },
+        {
+          "c": "Engine 2 indications",
+          "r": "Stable at idle"
+        },
+        {
+          "h": "Engine 1"
+        },
+        {
+          "c": "ENGINE START switch 1",
+          "r": "GRD"
+        },
+        {
+          "c": "At 25% N2 (or max motoring, min 20%)",
+          "r": "Start lever 1 to IDLE"
+        },
+        {
+          "c": "Fuel flow, EGT",
+          "r": "Light-off normal"
+        },
+        {
+          "c": "Start switch 1",
+          "r": "Returns to OFF"
+        },
+        {
+          "c": "Engine 1 indications",
+          "r": "Stable at idle"
+        },
+        {
+          "warn": "If N2 hangs around 24% and the engine won't light, move the start lever to CUTOFF, let it spool down, then retry with APU bleed ON and packs OFF. Users have reported this in cold weather (below about 6°C) after Sim Update 2. It was marked fixed, but later posts still report it."
+        },
+        {
+          "sim": "Start levers or switches that snap back usually mean a duplicate controller binding, or piloting assistance is controlling the aircraft."
+        }
       ]
     },
     {
@@ -142,31 +430,106 @@
       "title": "Before taxi",
       "group": "Ground",
       "items": [
-        { "h": "Flow" },
-        { "c": "GENERATOR 1 and 2", "r": "ON", "n": "Check the generators are carrying the buses before shutting the APU down." },
-        { "c": "Probe heat", "r": "ON / AUTO" },
-        { "c": "Engine anti-ice", "r": "As required (OAT 10°C or below with visible moisture)" },
-        { "c": "Packs", "r": "AUTO" },
-        { "c": "Isolation valve", "r": "AUTO" },
-        { "c": "APU bleed", "r": "OFF" },
-        { "c": "APU switch", "r": "OFF" },
-        { "c": "ENGINE START switches", "r": "CONT" },
-        { "c": "Recall", "r": "Checked" },
-        { "c": "Autobrake", "r": "RTO" },
-        { "c": "Flaps", "r": "Set takeoff flaps, green light" },
-        { "c": "Flight controls", "r": "Full and free" },
-        { "c": "Taxi light", "r": "ON" },
-        { "h": "Before taxi checklist", "checklist": true },
-        { "c": "Generators", "r": "ON" },
-        { "c": "Probe heat", "r": "ON" },
-        { "c": "Anti-ice", "r": "___" },
-        { "c": "Isolation valve", "r": "AUTO" },
-        { "c": "Engine start switches", "r": "CONT" },
-        { "c": "Recall", "r": "Checked" },
-        { "c": "Autobrake", "r": "RTO" },
-        { "c": "Engine start levers", "r": "IDLE detent" },
-        { "c": "Flight controls", "r": "Checked" },
-        { "c": "Ground equipment", "r": "Clear" }
+        {
+          "h": "Flow"
+        },
+        {
+          "c": "GENERATOR 1 and 2",
+          "r": "ON",
+          "n": "Check the generators are carrying the buses before shutting the APU down."
+        },
+        {
+          "c": "Probe heat",
+          "r": "ON / AUTO"
+        },
+        {
+          "c": "Engine anti-ice",
+          "r": "As required (OAT 10°C or below with visible moisture)"
+        },
+        {
+          "c": "Packs",
+          "r": "AUTO"
+        },
+        {
+          "c": "Isolation valve",
+          "r": "AUTO"
+        },
+        {
+          "c": "APU bleed",
+          "r": "OFF"
+        },
+        {
+          "c": "APU switch",
+          "r": "OFF"
+        },
+        {
+          "c": "ENGINE START switches",
+          "r": "CONT"
+        },
+        {
+          "c": "Recall",
+          "r": "Checked"
+        },
+        {
+          "c": "Autobrake",
+          "r": "RTO"
+        },
+        {
+          "c": "Flaps",
+          "r": "Set takeoff flaps, green light"
+        },
+        {
+          "c": "Flight controls",
+          "r": "Full and free"
+        },
+        {
+          "c": "Taxi light",
+          "r": "ON"
+        },
+        {
+          "h": "Before taxi checklist",
+          "checklist": true
+        },
+        {
+          "c": "Generators",
+          "r": "ON"
+        },
+        {
+          "c": "Probe heat",
+          "r": "ON"
+        },
+        {
+          "c": "Anti-ice",
+          "r": "___"
+        },
+        {
+          "c": "Isolation valve",
+          "r": "AUTO"
+        },
+        {
+          "c": "Engine start switches",
+          "r": "CONT"
+        },
+        {
+          "c": "Recall",
+          "r": "Checked"
+        },
+        {
+          "c": "Autobrake",
+          "r": "RTO"
+        },
+        {
+          "c": "Engine start levers",
+          "r": "IDLE detent"
+        },
+        {
+          "c": "Flight controls",
+          "r": "Checked"
+        },
+        {
+          "c": "Ground equipment",
+          "r": "Clear"
+        }
       ]
     },
     {
@@ -174,18 +537,54 @@
       "title": "Taxi and before takeoff",
       "group": "Ground",
       "items": [
-        { "c": "Parking brake", "r": "Released" },
-        { "c": "Taxi speed", "r": "20 kt straight, 10 kt in turns", "sim": "The aircraft can creep faster at idle. Use short, firm brake applications rather than riding the brakes." },
-        { "c": "Takeoff briefing / clearance", "r": "Reviewed" },
-        { "h": "Before takeoff checklist", "checklist": true },
-        { "c": "Flaps", "r": "___, green light" },
-        { "c": "Stabiliser trim", "r": "___ units" },
-        { "h": "Lining up" },
-        { "c": "Landing lights", "r": "ON" },
-        { "c": "Runway turnoff lights", "r": "ON" },
-        { "c": "Strobe lights", "r": "ON" },
-        { "c": "Transponder", "r": "TA/RA" },
-        { "c": "Runway / heading", "r": "Verified against clearance" }
+        {
+          "c": "Parking brake",
+          "r": "Released"
+        },
+        {
+          "c": "Taxi speed",
+          "r": "20 kt straight, 10 kt in turns",
+          "sim": "The aircraft can creep faster at idle. Use short, firm brake applications rather than riding the brakes."
+        },
+        {
+          "c": "Takeoff briefing / clearance",
+          "r": "Reviewed"
+        },
+        {
+          "h": "Before takeoff checklist",
+          "checklist": true
+        },
+        {
+          "c": "Flaps",
+          "r": "___, green light"
+        },
+        {
+          "c": "Stabiliser trim",
+          "r": "___ units"
+        },
+        {
+          "h": "Lining up"
+        },
+        {
+          "c": "Landing lights",
+          "r": "ON"
+        },
+        {
+          "c": "Runway turnoff lights",
+          "r": "ON"
+        },
+        {
+          "c": "Strobe lights",
+          "r": "ON"
+        },
+        {
+          "c": "Transponder",
+          "r": "TA/RA"
+        },
+        {
+          "c": "Runway / heading",
+          "r": "Verified against clearance"
+        }
       ]
     },
     {
@@ -193,22 +592,72 @@
       "title": "Takeoff",
       "group": "Departure",
       "items": [
-        { "c": "Thrust levers", "r": "Advance to about 40% N1, stabilise" },
-        { "c": "TO/GA", "r": "Press, check N1 set" },
-        { "c": "FMA", "r": "N1 | TO/GA | LNAV / VNAV armed" },
-        { "c": "80 kt", "r": "THR HLD annunciated" },
-        { "c": "V1", "r": "Hand off thrust levers" },
-        { "c": "VR", "r": "Rotate smoothly to about 15° pitch", "sim": "Pitch response can be abrupt. Rotate at about 2 to 3° per second and follow the flight director." },
-        { "c": "Positive rate", "r": "Gear UP" },
-        { "c": "400 ft AGL", "r": "LNAV (or HDG SEL)" },
-        { "c": "Acceleration height", "r": "VNAV, retract flaps on the speed-tape bugs" },
-        { "c": "Autopilot", "r": "CMD A once stable and trimmed", "n": "Check the FMA. Engaging CMD alone doesn't confirm LNAV and VNAV." },
-        { "c": "Landing gear lever", "r": "OFF after retraction" },
-        { "h": "After takeoff checklist", "checklist": true },
-        { "c": "Engine bleeds", "r": "ON" },
-        { "c": "Packs", "r": "AUTO" },
-        { "c": "Landing gear", "r": "UP and OFF" },
-        { "c": "Flaps", "r": "UP, no lights" }
+        {
+          "c": "Thrust levers",
+          "r": "Advance to about 40% N1, stabilise"
+        },
+        {
+          "c": "TO/GA",
+          "r": "Press, check N1 set"
+        },
+        {
+          "c": "FMA",
+          "r": "N1 | TO/GA | LNAV / VNAV armed"
+        },
+        {
+          "c": "80 kt",
+          "r": "THR HLD annunciated"
+        },
+        {
+          "c": "V1",
+          "r": "Hand off thrust levers"
+        },
+        {
+          "c": "VR",
+          "r": "Rotate smoothly to about 15° pitch",
+          "sim": "Pitch response can be abrupt. Rotate at about 2 to 3° per second and follow the flight director."
+        },
+        {
+          "c": "Positive rate",
+          "r": "Gear UP"
+        },
+        {
+          "c": "400 ft AGL",
+          "r": "LNAV (or HDG SEL)"
+        },
+        {
+          "c": "Acceleration height",
+          "r": "VNAV, retract flaps on the speed-tape bugs"
+        },
+        {
+          "c": "Autopilot",
+          "r": "CMD A once stable and trimmed",
+          "n": "Check the FMA. Engaging CMD alone doesn't confirm LNAV and VNAV."
+        },
+        {
+          "c": "Landing gear lever",
+          "r": "OFF after retraction"
+        },
+        {
+          "h": "After takeoff checklist",
+          "checklist": true
+        },
+        {
+          "c": "Engine bleeds",
+          "r": "ON"
+        },
+        {
+          "c": "Packs",
+          "r": "AUTO"
+        },
+        {
+          "c": "Landing gear",
+          "r": "UP and OFF"
+        },
+        {
+          "c": "Flaps",
+          "r": "UP, no lights"
+        }
       ]
     },
     {
@@ -216,12 +665,31 @@
       "title": "Climb",
       "group": "Departure",
       "items": [
-        { "c": "Speed", "r": "250 kt below FL100, then FMC ECON" },
-        { "c": "Transition altitude", "r": "Altimeters STD (both + standby)" },
-        { "c": "MCP altitude", "r": "Raised as cleared", "n": "VNAV stops at the MCP altitude. Raise it, then press ALT INTV if the FMC holds a constraint." },
-        { "c": "FL100", "r": "Landing and turnoff lights OFF" },
-        { "c": "Seat belt signs", "r": "As required" },
-        { "c": "CTR tank pumps", "r": "OFF when LOW PRESSURE lights come on" }
+        {
+          "c": "Speed",
+          "r": "250 kt below FL100, then FMC ECON"
+        },
+        {
+          "c": "Transition altitude",
+          "r": "Altimeters STD (both + standby)"
+        },
+        {
+          "c": "MCP altitude",
+          "r": "Raised as cleared",
+          "n": "VNAV stops at the MCP altitude. Raise it, then press ALT INTV if the FMC holds a constraint."
+        },
+        {
+          "c": "FL100",
+          "r": "Landing and turnoff lights OFF"
+        },
+        {
+          "c": "Seat belt signs",
+          "r": "As required"
+        },
+        {
+          "c": "CTR tank pumps",
+          "r": "OFF when LOW PRESSURE lights come on"
+        }
       ]
     },
     {
@@ -229,17 +697,51 @@
       "title": "Cruise",
       "group": "Enroute",
       "items": [
-        { "c": "Cruise altitude / speed", "r": "Check CRZ page (OPT / MAX ALT)" },
-        { "c": "Fuel", "r": "Check against plan, balanced" },
-        { "h": "Descent preparation (before TOD)" },
-        { "c": "ARR page", "r": "STAR, transition, approach, runway EXEC" },
-        { "c": "LEGS", "r": "No discontinuities, constraints checked" },
-        { "c": "APPROACH REF", "r": "Landing flaps and VREF selected", "sim": "Several users found APP mode wouldn't work without landing flaps and VREF set on INIT/REF INDEX > APPROACH." },
-        { "c": "ILS (if used)", "r": "Frequency in NAV 1/2, course set on both CRS knobs" },
-        { "c": "Autobrake", "r": "Planned setting (1, 2, 3 or MAX)" },
-        { "c": "LAND ALT", "r": "Destination elevation" },
-        { "c": "Approach briefing", "r": "Completed" },
-        { "c": "MCP altitude", "r": "Set lower cleared altitude before TOD", "n": "VNAV will not start the descent while the MCP altitude is at cruise level." }
+        {
+          "c": "Cruise altitude / speed",
+          "r": "Check CRZ page (OPT / MAX ALT)"
+        },
+        {
+          "c": "Fuel",
+          "r": "Check against plan, balanced"
+        },
+        {
+          "h": "Descent preparation (before TOD)"
+        },
+        {
+          "c": "ARR page",
+          "r": "STAR, transition, approach, runway EXEC"
+        },
+        {
+          "c": "LEGS",
+          "r": "No discontinuities, constraints checked"
+        },
+        {
+          "c": "APPROACH REF",
+          "r": "Landing flaps and VREF selected",
+          "sim": "Several users found APP mode wouldn't work without landing flaps and VREF set on INIT/REF INDEX > APPROACH."
+        },
+        {
+          "c": "ILS (if used)",
+          "r": "Frequency in NAV 1/2, course set on both CRS knobs"
+        },
+        {
+          "c": "Autobrake",
+          "r": "Planned setting (1, 2, 3 or MAX)"
+        },
+        {
+          "c": "LAND ALT",
+          "r": "Destination elevation"
+        },
+        {
+          "c": "Approach briefing",
+          "r": "Completed"
+        },
+        {
+          "c": "MCP altitude",
+          "r": "Set lower cleared altitude before TOD",
+          "n": "VNAV will not start the descent while the MCP altitude is at cruise level."
+        }
       ]
     },
     {
@@ -247,16 +749,47 @@
       "title": "Descent",
       "group": "Arrival",
       "items": [
-        { "c": "Top of descent", "r": "VNAV PTH, or ALT INTV for an early descent", "n": "Rule of thumb: 3 nm per 1,000 ft to lose." },
-        { "c": "Speedbrake", "r": "As needed to stay on path" },
-        { "c": "Transition level", "r": "Altimeters to QNH" },
-        { "c": "FL100", "r": "250 kt, landing lights ON" },
-        { "h": "Descent checklist", "checklist": true },
-        { "c": "Pressurisation", "r": "LAND ALT ___" },
-        { "c": "Recall", "r": "Checked" },
-        { "c": "Autobrake", "r": "___" },
-        { "c": "Landing data", "r": "VREF ___, minimums ___" },
-        { "c": "Approach briefing", "r": "Completed" }
+        {
+          "c": "Top of descent",
+          "r": "VNAV PTH, or ALT INTV for an early descent",
+          "n": "Rule of thumb: 3 nm per 1,000 ft to lose."
+        },
+        {
+          "c": "Speedbrake",
+          "r": "As needed to stay on path"
+        },
+        {
+          "c": "Transition level",
+          "r": "Altimeters to QNH"
+        },
+        {
+          "c": "FL100",
+          "r": "250 kt, landing lights ON"
+        },
+        {
+          "h": "Descent checklist",
+          "checklist": true
+        },
+        {
+          "c": "Pressurisation",
+          "r": "LAND ALT ___"
+        },
+        {
+          "c": "Recall",
+          "r": "Checked"
+        },
+        {
+          "c": "Autobrake",
+          "r": "___"
+        },
+        {
+          "c": "Landing data",
+          "r": "VREF ___, minimums ___"
+        },
+        {
+          "c": "Approach briefing",
+          "r": "Completed"
+        }
       ]
     },
     {
@@ -264,26 +797,83 @@
       "title": "Approach",
       "group": "Arrival",
       "items": [
-        { "h": "Configuration" },
-        { "c": "Flaps 1", "r": "At the UP manoeuvre speed bug" },
-        { "c": "Flaps 5", "r": "At the flaps 1 bug" },
-        { "c": "Gear DOWN, flaps 15", "r": "At glideslope alive" },
-        { "c": "Flaps 30 (or 40)", "r": "At glideslope capture" },
-        { "c": "Speed", "r": "VREF + 5 (plus wind additive)" },
-        { "c": "Speedbrake", "r": "ARMED, green light" },
-        { "h": "ILS" },
-        { "c": "ILS identifier and course", "r": "Displayed on PFD" },
-        { "c": "Intercept", "r": "HDG SEL or LNAV, below the glideslope" },
-        { "c": "APP", "r": "Press when cleared, VOR/LOC and G/S armed" },
-        { "c": "Second autopilot (autoland only)", "r": "CMD B" },
-        { "warn": "Autoland isn't guaranteed in the Asobo model. Be ready to disconnect and land by hand by about 500 ft if FLARE doesn't arm. Watch for a nose-up pitch on autopilot disconnect, and trim it out." },
-        { "h": "Approach checklist", "checklist": true },
-        { "c": "Altimeters", "r": "___ set" },
-        { "h": "Landing checklist", "checklist": true },
-        { "c": "Engine start switches", "r": "CONT" },
-        { "c": "Speedbrake", "r": "ARMED" },
-        { "c": "Landing gear", "r": "Down" },
-        { "c": "Flaps", "r": "___, green light" }
+        {
+          "h": "Configuration"
+        },
+        {
+          "c": "Flaps 1",
+          "r": "At the UP manoeuvre speed bug"
+        },
+        {
+          "c": "Flaps 5",
+          "r": "At the flaps 1 bug"
+        },
+        {
+          "c": "Gear DOWN, flaps 15",
+          "r": "At glideslope alive"
+        },
+        {
+          "c": "Flaps 30 (or 40)",
+          "r": "At glideslope capture"
+        },
+        {
+          "c": "Speed",
+          "r": "VREF + 5 (plus wind additive)"
+        },
+        {
+          "c": "Speedbrake",
+          "r": "ARMED, green light"
+        },
+        {
+          "h": "ILS"
+        },
+        {
+          "c": "ILS identifier and course",
+          "r": "Displayed on PFD"
+        },
+        {
+          "c": "Intercept",
+          "r": "HDG SEL or LNAV, below the glideslope"
+        },
+        {
+          "c": "APP",
+          "r": "Press when cleared, VOR/LOC and G/S armed"
+        },
+        {
+          "c": "Second autopilot (autoland only)",
+          "r": "CMD B"
+        },
+        {
+          "warn": "Autoland isn't guaranteed in the Asobo model. Be ready to disconnect and land by hand by about 500 ft if FLARE doesn't arm. Watch for a nose-up pitch on autopilot disconnect, and trim it out."
+        },
+        {
+          "h": "Approach checklist",
+          "checklist": true
+        },
+        {
+          "c": "Altimeters",
+          "r": "___ set"
+        },
+        {
+          "h": "Landing checklist",
+          "checklist": true
+        },
+        {
+          "c": "Engine start switches",
+          "r": "CONT"
+        },
+        {
+          "c": "Speedbrake",
+          "r": "ARMED"
+        },
+        {
+          "c": "Landing gear",
+          "r": "Down"
+        },
+        {
+          "c": "Flaps",
+          "r": "___, green light"
+        }
       ]
     },
     {
@@ -291,15 +881,41 @@
       "title": "Landing and rollout",
       "group": "Arrival",
       "items": [
-        { "c": "Minimums", "r": "Continue or go around" },
-        { "c": "Autopilot", "r": "Disconnect (if manual landing)" },
-        { "c": "About 20 ft", "r": "Flare, thrust levers idle" },
-        { "c": "Touchdown", "r": "Speedbrake UP, check deployed" },
-        { "c": "Reverse thrust", "r": "As required" },
-        { "c": "60 kt", "r": "Reverse to idle" },
-        { "c": "Taxi speed", "r": "Reversers stowed, autobrake disarmed" },
-        { "h": "Go-around" },
-        { "c": "TO/GA", "r": "Press, flaps 15, positive rate gear UP" }
+        {
+          "c": "Minimums",
+          "r": "Continue or go around"
+        },
+        {
+          "c": "Autopilot",
+          "r": "Disconnect (if manual landing)"
+        },
+        {
+          "c": "About 20 ft",
+          "r": "Flare, thrust levers idle"
+        },
+        {
+          "c": "Touchdown",
+          "r": "Speedbrake UP, check deployed"
+        },
+        {
+          "c": "Reverse thrust",
+          "r": "As required"
+        },
+        {
+          "c": "60 kt",
+          "r": "Reverse to idle"
+        },
+        {
+          "c": "Taxi speed",
+          "r": "Reversers stowed, autobrake disarmed"
+        },
+        {
+          "h": "Go-around"
+        },
+        {
+          "c": "TO/GA",
+          "r": "Press, flaps 15, positive rate gear UP"
+        }
       ]
     },
     {
@@ -307,16 +923,46 @@
       "title": "After landing",
       "group": "Arrival",
       "items": [
-        { "c": "Speedbrake lever", "r": "DOWN" },
-        { "c": "Flaps", "r": "UP" },
-        { "c": "Probe heat", "r": "OFF / AUTO" },
-        { "c": "Strobe lights", "r": "OFF" },
-        { "c": "Landing and turnoff lights", "r": "OFF" },
-        { "c": "Taxi light", "r": "ON" },
-        { "c": "APU", "r": "START (if needed at gate)" },
-        { "c": "ENGINE START switches", "r": "OFF" },
-        { "c": "Autobrake", "r": "OFF" },
-        { "c": "Transponder", "r": "As required by airport" }
+        {
+          "c": "Speedbrake lever",
+          "r": "DOWN"
+        },
+        {
+          "c": "Flaps",
+          "r": "UP"
+        },
+        {
+          "c": "Probe heat",
+          "r": "OFF / AUTO"
+        },
+        {
+          "c": "Strobe lights",
+          "r": "OFF"
+        },
+        {
+          "c": "Landing and turnoff lights",
+          "r": "OFF"
+        },
+        {
+          "c": "Taxi light",
+          "r": "ON"
+        },
+        {
+          "c": "APU",
+          "r": "START (if needed at gate)"
+        },
+        {
+          "c": "ENGINE START switches",
+          "r": "OFF"
+        },
+        {
+          "c": "Autobrake",
+          "r": "OFF"
+        },
+        {
+          "c": "Transponder",
+          "r": "As required by airport"
+        }
       ]
     },
     {
@@ -324,25 +970,81 @@
       "title": "Shutdown",
       "group": "Gate",
       "items": [
-        { "h": "Flow" },
-        { "c": "Parking brake", "r": "SET" },
-        { "c": "Electrical power", "r": "APU GEN or ground power ON bus" },
-        { "c": "Engine start levers", "r": "CUTOFF" },
-        { "c": "Seat belt signs", "r": "OFF" },
-        { "c": "Anti-collision light", "r": "OFF" },
-        { "c": "Taxi light", "r": "OFF" },
-        { "c": "Fuel pumps", "r": "OFF" },
-        { "c": "Electric hydraulic pumps", "r": "OFF" },
-        { "c": "Flight directors", "r": "OFF" },
-        { "c": "Transponder", "r": "STBY" },
-        { "h": "Shutdown checklist", "checklist": true },
-        { "c": "Fuel pumps", "r": "OFF" },
-        { "c": "Probe heat", "r": "OFF / AUTO" },
-        { "c": "Hydraulic panel", "r": "Set" },
-        { "c": "Flaps", "r": "UP" },
-        { "c": "Parking brake", "r": "SET" },
-        { "c": "Engine start levers", "r": "CUTOFF" },
-        { "c": "Weather radar", "r": "OFF" }
+        {
+          "h": "Flow"
+        },
+        {
+          "c": "Parking brake",
+          "r": "SET"
+        },
+        {
+          "c": "Electrical power",
+          "r": "APU GEN or ground power ON bus"
+        },
+        {
+          "c": "Engine start levers",
+          "r": "CUTOFF"
+        },
+        {
+          "c": "Seat belt signs",
+          "r": "OFF"
+        },
+        {
+          "c": "Anti-collision light",
+          "r": "OFF"
+        },
+        {
+          "c": "Taxi light",
+          "r": "OFF"
+        },
+        {
+          "c": "Fuel pumps",
+          "r": "OFF"
+        },
+        {
+          "c": "Electric hydraulic pumps",
+          "r": "OFF"
+        },
+        {
+          "c": "Flight directors",
+          "r": "OFF"
+        },
+        {
+          "c": "Transponder",
+          "r": "STBY"
+        },
+        {
+          "h": "Shutdown checklist",
+          "checklist": true
+        },
+        {
+          "c": "Fuel pumps",
+          "r": "OFF"
+        },
+        {
+          "c": "Probe heat",
+          "r": "OFF / AUTO"
+        },
+        {
+          "c": "Hydraulic panel",
+          "r": "Set"
+        },
+        {
+          "c": "Flaps",
+          "r": "UP"
+        },
+        {
+          "c": "Parking brake",
+          "r": "SET"
+        },
+        {
+          "c": "Engine start levers",
+          "r": "CUTOFF"
+        },
+        {
+          "c": "Weather radar",
+          "r": "OFF"
+        }
       ]
     },
     {
@@ -350,20 +1052,62 @@
       "title": "Secure (cold and dark)",
       "group": "Gate",
       "items": [
-        { "c": "IRS mode selectors", "r": "OFF" },
-        { "c": "Emergency exit lights", "r": "OFF" },
-        { "c": "Window heat", "r": "OFF" },
-        { "c": "Packs", "r": "OFF" },
-        { "c": "APU bleed", "r": "OFF" },
-        { "c": "APU switch", "r": "OFF, wait for spool-down" },
-        { "c": "Ground power", "r": "OFF" },
-        { "c": "POSITION lights", "r": "OFF" },
-        { "c": "BATTERY switch", "r": "OFF" },
-        { "h": "Secure checklist", "checklist": true },
-        { "c": "IRS mode selectors", "r": "OFF" },
-        { "c": "Emergency exit lights", "r": "OFF" },
-        { "c": "Window heat", "r": "OFF" },
-        { "c": "Packs", "r": "OFF" }
+        {
+          "c": "IRS mode selectors",
+          "r": "OFF"
+        },
+        {
+          "c": "Emergency exit lights",
+          "r": "OFF"
+        },
+        {
+          "c": "Window heat",
+          "r": "OFF"
+        },
+        {
+          "c": "Packs",
+          "r": "OFF"
+        },
+        {
+          "c": "APU bleed",
+          "r": "OFF"
+        },
+        {
+          "c": "APU switch",
+          "r": "OFF, wait for spool-down"
+        },
+        {
+          "c": "Ground power",
+          "r": "OFF"
+        },
+        {
+          "c": "POSITION lights",
+          "r": "OFF"
+        },
+        {
+          "c": "BATTERY switch",
+          "r": "OFF"
+        },
+        {
+          "h": "Secure checklist",
+          "checklist": true
+        },
+        {
+          "c": "IRS mode selectors",
+          "r": "OFF"
+        },
+        {
+          "c": "Emergency exit lights",
+          "r": "OFF"
+        },
+        {
+          "c": "Window heat",
+          "r": "OFF"
+        },
+        {
+          "c": "Packs",
+          "r": "OFF"
+        }
       ]
     }
   ],
@@ -371,59 +1115,152 @@
     {
       "title": "Speed limits",
       "rows": [
-        ["VMO / MMO", "340 kt / M0.82"],
-        ["Gear extend (VLO)", "270 kt / M0.82"],
-        ["Gear retract (VLO)", "235 kt"],
-        ["Gear extended (VLE)", "320 kt / M0.82"],
-        ["Turbulence penetration", "280 kt / M0.76"],
-        ["Below FL100", "250 kt"]
+        [
+          "VMO / MMO",
+          "340 kt / M0.82"
+        ],
+        [
+          "Gear extend (VLO)",
+          "270 kt / M0.82"
+        ],
+        [
+          "Gear retract (VLO)",
+          "235 kt"
+        ],
+        [
+          "Gear extended (VLE)",
+          "320 kt / M0.82"
+        ],
+        [
+          "Turbulence penetration",
+          "280 kt / M0.76"
+        ],
+        [
+          "Below FL100",
+          "250 kt"
+        ]
       ]
     },
     {
       "title": "Flap limit speeds",
       "note": "Verify against the PFD amber band and the flap placard in the cockpit.",
       "rows": [
-        ["Flaps 1", "250 kt"],
-        ["Flaps 2", "250 kt"],
-        ["Flaps 5", "250 kt"],
-        ["Flaps 10", "210 kt"],
-        ["Flaps 15", "200 kt"],
-        ["Flaps 25", "190 kt"],
-        ["Flaps 30", "175 kt"],
-        ["Flaps 40", "162 kt (verify)"]
+        [
+          "Flaps 1",
+          "250 kt"
+        ],
+        [
+          "Flaps 2",
+          "250 kt"
+        ],
+        [
+          "Flaps 5",
+          "250 kt"
+        ],
+        [
+          "Flaps 10",
+          "210 kt"
+        ],
+        [
+          "Flaps 15",
+          "200 kt"
+        ],
+        [
+          "Flaps 25",
+          "190 kt"
+        ],
+        [
+          "Flaps 30",
+          "175 kt"
+        ],
+        [
+          "Flaps 40",
+          "162 kt (verify)"
+        ]
       ]
     },
     {
       "title": "Weights and fuel",
       "note": "Boeing 737-8 published figures. The MSFS loadout may differ, so verify in the EFB.",
       "rows": [
-        ["Max takeoff weight", "82,191 kg / 181,200 lb"],
-        ["Max landing weight", "69,309 kg / 152,800 lb"],
-        ["Max zero fuel weight", "65,952 kg / 145,400 lb"],
-        ["Fuel capacity", "about 20,700 kg / 25,800 L"],
-        ["Max altitude", "41,000 ft"]
+        [
+          "Max takeoff weight",
+          "82,191 kg / 181,200 lb"
+        ],
+        [
+          "Max landing weight",
+          "69,309 kg / 152,800 lb"
+        ],
+        [
+          "Max zero fuel weight",
+          "65,952 kg / 145,400 lb"
+        ],
+        [
+          "Fuel capacity",
+          "about 20,700 kg / 25,800 L"
+        ],
+        [
+          "Max altitude",
+          "41,000 ft"
+        ]
       ]
     },
     {
       "title": "Typical profile",
       "rows": [
-        ["Takeoff flaps", "5 (1 on long runways)"],
-        ["Climb", "250 kt to FL100, then about 280 kt / M0.78"],
-        ["Cruise", "M0.78 to 0.79, FL350 to FL390 by weight"],
-        ["Descent planning", "3 nm per 1,000 ft, plus 10 nm to slow down"],
-        ["Landing flaps", "30 normal, 40 for short runways"],
-        ["Approach speed", "VREF + 5 kt plus wind additive"],
-        ["Example VREF 30", "about 148 kt at 68 t (from FMC)"],
-        ["Autobrake", "RTO for takeoff, 2 or 3 normal landing"]
+        [
+          "Takeoff flaps",
+          "5 (1 on long runways)"
+        ],
+        [
+          "Climb",
+          "250 kt to FL100, then about 280 kt / M0.78"
+        ],
+        [
+          "Cruise",
+          "M0.78 to 0.79, FL350 to FL390 by weight"
+        ],
+        [
+          "Descent planning",
+          "3 nm per 1,000 ft, plus 10 nm to slow down"
+        ],
+        [
+          "Landing flaps",
+          "30 normal, 40 for short runways"
+        ],
+        [
+          "Approach speed",
+          "VREF + 5 kt plus wind additive"
+        ],
+        [
+          "Example VREF 30",
+          "about 148 kt at 68 t (from FMC)"
+        ],
+        [
+          "Autobrake",
+          "RTO for takeoff, 2 or 3 normal landing"
+        ]
       ]
     },
     {
       "title": "Rules of thumb",
       "rows": [
-        ["Engine anti-ice", "OAT/TAT 10°C or below with visible moisture"],
-        ["CTR tank pumps", "ON above about 453 kg / 1,000 lb in centre tank"],
-        ["Start sequence", "Engine 2 then engine 1"],
-        ["Fuel on at", "25% N2 (or max motoring, min 20%)"]
+        [
+          "Engine anti-ice",
+          "OAT/TAT 10°C or below with visible moisture"
+        ],
+        [
+          "CTR tank pumps",
+          "ON above about 453 kg / 1,000 lb in centre tank"
+        ],
+        [
+          "Start sequence",
+          "Engine 2 then engine 1"
+        ],
+        [
+          "Fuel on at",
+          "25% N2 (or max motoring, min 20%)"
+        ]
       ]
     }
   ],
