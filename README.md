@@ -19,7 +19,7 @@ An installable, offline checklist app (PWA) for Microsoft Flight Simulator 2024 
 Each aircraft is one JSON "pack". Two ways to add one:
 
 - **In the app:** Aircraft (tap the aircraft name) > Add an aircraft > choose the .json file or paste it. Stored on that phone only.
-- **Built in:** put the file in `aircraft/`, list it in `aircraft/index.json`, add it to `ASSETS` in `sw.js`, and bump `VERSION` in `sw.js`.
+- **Built in:** put the file in `aircraft/`, list it in `aircraft/index.json`, add it to `ASSETS` in `sw.js`, and bump the app version in `version.js`.
 
 ### Pack format
 
@@ -34,9 +34,11 @@ See `aircraft/TEMPLATE.json`. Items inside a phase:
 
 `reference` is a list of `{ "title", "note", "rows": [[label, value], ...] }`. `notes` is a list of `{ "title", "items": [...] }`.
 
-## Releasing an update
+## Versions
 
-Bump `VERSION` in `sw.js` so installed copies refresh their offline cache.
+- **App:** `version.js` is the single source. To release: bump `version` (semver), set `date`, add a line to `changes`, commit, then tag `vX.Y.Z`. The service worker reads it, so phones refresh their offline cache, and the deploy stamps the commit id as `build`.
+- **Aircraft packs:** each pack has its own `version` and `updated`. Bump the pack version when its content changes.
+- Settings > About shows the app version, release date, build and current pack version, plus a "What's new" changelog and a "Check for updates" button. When a new version installs in the background, the app offers a Reload.
 
 ## Credits
 

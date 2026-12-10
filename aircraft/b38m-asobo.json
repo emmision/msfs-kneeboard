@@ -4,6 +4,7 @@
   "name": "Boeing 737 MAX 8",
   "variant": "Asobo default, MSFS 2024",
   "icao": "B38M",
+  "version": "1.2.0",
   "updated": "2026-12-10",
   "summary": "Cold and dark to secure. Flows follow Boeing 737 MAX normal procedures, adapted to the Asobo model. Sim notes flag where the default aircraft behaves differently.",
   "disclaimer": "For flight simulation only. Numbers marked 'verify' should be checked against the in-sim EFB, CDU and PFD.",

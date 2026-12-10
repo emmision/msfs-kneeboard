@@ -548,3 +548,9 @@ html:has(.actionbar) { --sticky-bottom: 84px; }
 .phase-head__count { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 16px; font-variant-numeric: tabular-nums; }
 .phase-link__meta { font-variant-numeric: tabular-nums; }
 .choice__meta { color: var(--text-dim); font-size: 0.8125rem; display: block; margin-top: 2px; }
+
+.changelog__title { font-size: 1rem; font-weight: 700; margin: 16px 0 6px; display: flex; flex-wrap: wrap; column-gap: 12px; align-items: baseline; }
+.changelog__title:first-child { margin-top: 0; }
+.changelog__date { font-weight: 400; font-size: 0.875rem; color: var(--text-dim); }
+.changelog { margin: 0; padding-left: 20px; color: var(--text-dim); }
+.changelog li { margin: 4px 0; }

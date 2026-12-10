@@ -1,7 +1,8 @@
-/* Offline cache. Bump VERSION on every release so phones pick up changes. */
-const VERSION = 'kb-2026-12-10-8';
+/* Offline cache. The version comes from version.js, so a release only edits that file. */
+importScripts('version.js');
+const VERSION = `kb-${self.KB_VERSION.version}-${self.KB_VERSION.build}`;
 const ASSETS = [
-  './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
+  './', 'index.html', 'version.js', 'styles.css', 'app.js', 'manifest.webmanifest',
   'fonts/b612-latin-400-normal.woff2', 'fonts/b612-latin-700-normal.woff2',
   'fonts/b612-mono-latin-400-normal.woff2', 'fonts/b612-mono-latin-700-normal.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',

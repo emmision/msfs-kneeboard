@@ -4,6 +4,7 @@
   "name": "Cessna Citation CJ4",
   "variant": "Working Title, MSFS 2024",
   "icao": "C25C",
+  "version": "1.0.0",
   "updated": "2026-12-10",
   "summary": "Cold and dark to secure for the Working Title CJ4 (Collins Pro Line 21 style). No autothrottle: you set thrust with the levers in their TO, CLB and CRU detents.",
   "disclaimer": "For flight simulation only. Values marked 'verify' should be checked against the in-sim PFD, FMS PERF pages and the Working Title guide.",
@@ -13,21 +14,63 @@
       "title": "Power up",
       "group": "Ground",
       "items": [
-        { "h": "Safety checks" },
-        { "c": "Parking brake", "r": "SET" },
-        { "c": "Throttles", "r": "IDLE" },
-        { "c": "Engine RUN/STOP buttons", "r": "STOP" },
-        { "c": "Gear handle", "r": "DOWN" },
-        { "c": "Flaps", "r": "Agree with indicator" },
-        { "c": "Speed brakes", "r": "RETRACTED" },
-        { "h": "Electrical" },
-        { "c": "Battery switch", "r": "BATT" },
-        { "c": "Standby flight display", "r": "ON, self-test complete" },
-        { "c": "External power", "r": "ON if available" },
-        { "c": "Avionics master", "r": "ON" },
-        { "c": "Displays", "r": "Powered, no unexpected CAS messages" },
-        { "c": "Navigation lights", "r": "ON" },
-        { "sim": "If the CJ4 loads already running at a parking spot, check Assistance > aircraft systems isn't set to auto-start, and try the TRUE TO LIFE assistance preset." }
+        {
+          "h": "Safety checks"
+        },
+        {
+          "c": "Parking brake",
+          "r": "SET"
+        },
+        {
+          "c": "Throttles",
+          "r": "IDLE"
+        },
+        {
+          "c": "Engine RUN/STOP buttons",
+          "r": "STOP"
+        },
+        {
+          "c": "Gear handle",
+          "r": "DOWN"
+        },
+        {
+          "c": "Flaps",
+          "r": "Agree with indicator"
+        },
+        {
+          "c": "Speed brakes",
+          "r": "RETRACTED"
+        },
+        {
+          "h": "Electrical"
+        },
+        {
+          "c": "Battery switch",
+          "r": "BATT"
+        },
+        {
+          "c": "Standby flight display",
+          "r": "ON, self-test complete"
+        },
+        {
+          "c": "External power",
+          "r": "ON if available"
+        },
+        {
+          "c": "Avionics master",
+          "r": "ON"
+        },
+        {
+          "c": "Displays",
+          "r": "Powered, no unexpected CAS messages"
+        },
+        {
+          "c": "Navigation lights",
+          "r": "ON"
+        },
+        {
+          "sim": "If the CJ4 loads already running at a parking spot, check Assistance > aircraft systems isn't set to auto-start, and try the TRUE TO LIFE assistance preset."
+        }
       ]
     },
     {
@@ -35,20 +78,62 @@
       "title": "FMS setup",
       "group": "Ground",
       "items": [
-        { "h": "In order" },
-        { "c": "POS INIT", "r": "Position set (LSK 4R)" },
-        { "c": "Existing FMS flight plan", "r": "DELETED before import", "sim": "A career mission spawn creates a stub plan (endpoints only) that SimBrief won't fully overwrite. Delete it first." },
-        { "c": "FPLN", "r": "Origin, destination, route (or SimBrief: IDX > page 2 > ROUTE MENU > FPLN RECALL)" },
-        { "c": "DEP ARR", "r": "Runway, SID, transition EXEC" },
-        { "c": "FPLN / LEGS", "r": "No discontinuities, first waypoint ahead" },
-        { "c": "PERF INIT", "r": "BOW, passengers, cargo, fuel, CRZ ALT" , "n": "Weights are pilot inputs, not sim weights. V-speeds are only valid once this is complete." },
-        { "c": "TAKEOFF REF", "r": "Runway, wind, temp, QNH, flaps 15, then SEND", "n": "SEND puts V1, VR, V2 on the PFD (magenta = FMS, cyan = manual)." },
-        { "h": "Glareshield" },
-        { "c": "NAV source", "r": "FMS1" },
-        { "c": "Heading bug", "r": "Runway heading" },
-        { "c": "Altitude preselect", "r": "Initial cleared altitude" },
-        { "c": "Flight director", "r": "ON" },
-        { "sim": "Navigraph and NavBlue AIRAC cycles can differ. A missing approach or dropped waypoints usually means an AIRAC mismatch." }
+        {
+          "h": "In order"
+        },
+        {
+          "c": "POS INIT",
+          "r": "Position set (LSK 4R)"
+        },
+        {
+          "c": "Existing FMS flight plan",
+          "r": "DELETED before import",
+          "sim": "A career mission spawn creates a stub plan (endpoints only) that SimBrief won't fully overwrite. Delete it first."
+        },
+        {
+          "c": "FPLN",
+          "r": "Origin, destination, route (or SimBrief: IDX > page 2 > ROUTE MENU > FPLN RECALL)"
+        },
+        {
+          "c": "DEP ARR",
+          "r": "Runway, SID, transition EXEC"
+        },
+        {
+          "c": "FPLN / LEGS",
+          "r": "No discontinuities, first waypoint ahead"
+        },
+        {
+          "c": "PERF INIT",
+          "r": "BOW, passengers, cargo, fuel, CRZ ALT",
+          "n": "Weights are pilot inputs, not sim weights. V-speeds are only valid once this is complete."
+        },
+        {
+          "c": "TAKEOFF REF",
+          "r": "Runway, wind, temp, QNH, flaps 15, then SEND",
+          "n": "SEND puts V1, VR, V2 on the PFD (magenta = FMS, cyan = manual)."
+        },
+        {
+          "h": "Glareshield"
+        },
+        {
+          "c": "NAV source",
+          "r": "FMS1"
+        },
+        {
+          "c": "Heading bug",
+          "r": "Runway heading"
+        },
+        {
+          "c": "Altitude preselect",
+          "r": "Initial cleared altitude"
+        },
+        {
+          "c": "Flight director",
+          "r": "ON"
+        },
+        {
+          "sim": "Navigraph and NavBlue AIRAC cycles can differ. A missing approach or dropped waypoints usually means an AIRAC mismatch."
+        }
       ]
     },
     {
@@ -56,22 +141,66 @@
       "title": "Engine start",
       "group": "Ground",
       "items": [
-        { "h": "Before start" },
-        { "c": "Doors", "r": "CLOSED" },
-        { "c": "Beacon", "r": "ON" },
-        { "c": "Ignition", "r": "NORM" },
-        { "c": "Fuel boost pumps", "r": "NORM" },
-        { "h": "Left engine" },
-        { "c": "L ENGINE STARTER", "r": "PRESS" },
-        { "c": "L RUN/STOP", "r": "Press to RUN promptly" },
-        { "c": "N2, then N1", "r": "Rising, IGN at about 12% N2" },
-        { "c": "ITT / oil pressure", "r": "Normal, IGN out near 25% N1" },
-        { "h": "Right engine" },
-        { "c": "R ENGINE STARTER", "r": "PRESS" },
-        { "c": "R RUN/STOP", "r": "Press to RUN promptly" },
-        { "c": "N2, then N1", "r": "Rising, IGN at about 12% N2" },
-        { "c": "ITT / oil pressure", "r": "Normal, stable at idle" },
-        { "warn": "If an engine won't start or shuts down by itself, check for a hardware mixture axis bound to the CJ4. Remove that binding." }
+        {
+          "h": "Before start"
+        },
+        {
+          "c": "Doors",
+          "r": "CLOSED"
+        },
+        {
+          "c": "Beacon",
+          "r": "ON"
+        },
+        {
+          "c": "Ignition",
+          "r": "NORM"
+        },
+        {
+          "c": "Fuel boost pumps",
+          "r": "NORM"
+        },
+        {
+          "h": "Left engine"
+        },
+        {
+          "c": "L ENGINE STARTER",
+          "r": "PRESS"
+        },
+        {
+          "c": "L RUN/STOP",
+          "r": "Press to RUN promptly"
+        },
+        {
+          "c": "N2, then N1",
+          "r": "Rising, IGN at about 12% N2"
+        },
+        {
+          "c": "ITT / oil pressure",
+          "r": "Normal, IGN out near 25% N1"
+        },
+        {
+          "h": "Right engine"
+        },
+        {
+          "c": "R ENGINE STARTER",
+          "r": "PRESS"
+        },
+        {
+          "c": "R RUN/STOP",
+          "r": "Press to RUN promptly"
+        },
+        {
+          "c": "N2, then N1",
+          "r": "Rising, IGN at about 12% N2"
+        },
+        {
+          "c": "ITT / oil pressure",
+          "r": "Normal, stable at idle"
+        },
+        {
+          "warn": "If an engine won't start or shuts down by itself, check for a hardware mixture axis bound to the CJ4. Remove that binding."
+        }
       ]
     },
     {
@@ -79,17 +208,50 @@
       "title": "After start and before taxi",
       "group": "Ground",
       "items": [
-        { "c": "Generators", "r": "ON, both charging" },
-        { "c": "External power", "r": "OFF / disconnected" },
-        { "c": "Bleed air / pressurisation", "r": "NORM, destination elevation set" },
-        { "c": "Anti-ice", "r": "As required" },
-        { "c": "Flaps", "r": "15" },
-        { "c": "Trim", "r": "Set for takeoff (green band)" },
-        { "c": "Flight controls", "r": "Free and correct" },
-        { "c": "V-speeds", "r": "On PFD (V1, VR, V2)" },
-        { "c": "Transponder", "r": "Code set" },
-        { "c": "Taxi light", "r": "ON" },
-        { "c": "Parking brake", "r": "RELEASED" }
+        {
+          "c": "Generators",
+          "r": "ON, both charging"
+        },
+        {
+          "c": "External power",
+          "r": "OFF / disconnected"
+        },
+        {
+          "c": "Bleed air / pressurisation",
+          "r": "NORM, destination elevation set"
+        },
+        {
+          "c": "Anti-ice",
+          "r": "As required"
+        },
+        {
+          "c": "Flaps",
+          "r": "15"
+        },
+        {
+          "c": "Trim",
+          "r": "Set for takeoff (green band)"
+        },
+        {
+          "c": "Flight controls",
+          "r": "Free and correct"
+        },
+        {
+          "c": "V-speeds",
+          "r": "On PFD (V1, VR, V2)"
+        },
+        {
+          "c": "Transponder",
+          "r": "Code set"
+        },
+        {
+          "c": "Taxi light",
+          "r": "ON"
+        },
+        {
+          "c": "Parking brake",
+          "r": "RELEASED"
+        }
       ]
     },
     {
@@ -97,13 +259,35 @@
       "title": "Before takeoff",
       "group": "Ground",
       "items": [
-        { "c": "Brakes", "r": "Checked" },
-        { "c": "Flaps", "r": "15, takeoff trim set" },
-        { "c": "Yaw damper", "r": "OFF for takeoff" },
-        { "c": "Transponder", "r": "ALT / TA" },
-        { "c": "Landing, strobe lights", "r": "ON" },
-        { "c": "Takeoff mode", "r": "TO on FMA", "sim": "Older versions had an inoperative TOGA button. The Working Title workaround was the FIRE BOTTLE shortcut under L ENG FIRE. Check if TO appears on the FMA first (verify for your sim version)." },
-        { "c": "Runway / heading", "r": "Verified against clearance" }
+        {
+          "c": "Brakes",
+          "r": "Checked"
+        },
+        {
+          "c": "Flaps",
+          "r": "15, takeoff trim set"
+        },
+        {
+          "c": "Yaw damper",
+          "r": "OFF for takeoff"
+        },
+        {
+          "c": "Transponder",
+          "r": "ALT / TA"
+        },
+        {
+          "c": "Landing, strobe lights",
+          "r": "ON"
+        },
+        {
+          "c": "Takeoff mode",
+          "r": "TO on FMA",
+          "sim": "Older versions had an inoperative TOGA button. The Working Title workaround was the FIRE BOTTLE shortcut under L ENG FIRE. Check if TO appears on the FMA first (verify for your sim version)."
+        },
+        {
+          "c": "Runway / heading",
+          "r": "Verified against clearance"
+        }
       ]
     },
     {
@@ -111,15 +295,43 @@
       "title": "Takeoff",
       "group": "Departure",
       "items": [
-        { "c": "Throttles", "r": "TO detent, engines checked" },
-        { "c": "VR", "r": "Rotate to about 10° nose up, trim" },
-        { "c": "Positive rate", "r": "Gear UP" },
-        { "c": "V2 + 10", "r": "Flaps 0" },
-        { "c": "Yaw damper", "r": "ON after flaps up" },
-        { "c": "1,000 ft AGL", "r": "Throttles to CLB detent", "n": "Takeoff thrust is limited to 5 minutes." },
-        { "c": "FLC", "r": "240 KIAS" },
-        { "c": "Lateral mode", "r": "NAV or HDG" },
-        { "c": "Autopilot", "r": "ON (not below 300 ft AGL)" }
+        {
+          "c": "Throttles",
+          "r": "TO detent, engines checked"
+        },
+        {
+          "c": "VR",
+          "r": "Rotate to about 10° nose up, trim"
+        },
+        {
+          "c": "Positive rate",
+          "r": "Gear UP"
+        },
+        {
+          "c": "V2 + 10",
+          "r": "Flaps 0"
+        },
+        {
+          "c": "Yaw damper",
+          "r": "ON after flaps up"
+        },
+        {
+          "c": "1,000 ft AGL",
+          "r": "Throttles to CLB detent",
+          "n": "Takeoff thrust is limited to 5 minutes."
+        },
+        {
+          "c": "FLC",
+          "r": "240 KIAS"
+        },
+        {
+          "c": "Lateral mode",
+          "r": "NAV or HDG"
+        },
+        {
+          "c": "Autopilot",
+          "r": "ON (not below 300 ft AGL)"
+        }
       ]
     },
     {
@@ -127,12 +339,32 @@
       "title": "Climb",
       "group": "Departure",
       "items": [
-        { "c": "Climb speed", "r": "240 KIAS / M0.64 in FLC" },
-        { "c": "Below 10,000 ft", "r": "250 KIAS max (VMO 260 below 8,000 ft)" },
-        { "c": "Transition altitude", "r": "Altimeters STD" },
-        { "c": "10,000 ft", "r": "Landing lights OFF" },
-        { "c": "Altitude preselect", "r": "Raised as cleared", "n": "The autopilot won't climb through the preselected altitude." },
-        { "c": "Thrust", "r": "Manual: no autothrottle", "n": "FLC holds speed with pitch only. If the climb stalls out, check thrust." }
+        {
+          "c": "Climb speed",
+          "r": "240 KIAS / M0.64 in FLC"
+        },
+        {
+          "c": "Below 10,000 ft",
+          "r": "250 KIAS max (VMO 260 below 8,000 ft)"
+        },
+        {
+          "c": "Transition altitude",
+          "r": "Altimeters STD"
+        },
+        {
+          "c": "10,000 ft",
+          "r": "Landing lights OFF"
+        },
+        {
+          "c": "Altitude preselect",
+          "r": "Raised as cleared",
+          "n": "The autopilot won't climb through the preselected altitude."
+        },
+        {
+          "c": "Thrust",
+          "r": "Manual: no autothrottle",
+          "n": "FLC holds speed with pitch only. If the climb stalls out, check thrust."
+        }
       ]
     },
     {
@@ -140,17 +372,50 @@
       "title": "Cruise",
       "group": "Enroute",
       "items": [
-        { "c": "Throttles", "r": "CRU detent, adjust for target Mach" },
-        { "c": "Speed", "r": "Below MMO M0.77" },
-        { "c": "Fuel", "r": "Check PERF pages: range and time to reserve" },
-        { "h": "Descent preparation" },
-        { "c": "Destination weather", "r": "Obtained" },
-        { "c": "DEP ARR", "r": "STAR, approach, runway EXEC", "n": "Program the approach before starting down. Changing it after it starts can cause FMS anomalies." },
-        { "c": "APPROACH REF page 1", "r": "Wind, temp, QNH, runway" },
-        { "c": "APPROACH REF page 2", "r": "SEND VREF and VAPP to PFD" },
-        { "c": "ILS (if used)", "r": "Course and frequency on ARR DATA, NAV1 on TUN page" },
-        { "c": "Minimums", "r": "BARO minimums set" },
-        { "c": "Approach briefing", "r": "Completed" }
+        {
+          "c": "Throttles",
+          "r": "CRU detent, adjust for target Mach"
+        },
+        {
+          "c": "Speed",
+          "r": "Below MMO M0.77"
+        },
+        {
+          "c": "Fuel",
+          "r": "Check PERF pages: range and time to reserve"
+        },
+        {
+          "h": "Descent preparation"
+        },
+        {
+          "c": "Destination weather",
+          "r": "Obtained"
+        },
+        {
+          "c": "DEP ARR",
+          "r": "STAR, approach, runway EXEC",
+          "n": "Program the approach before starting down. Changing it after it starts can cause FMS anomalies."
+        },
+        {
+          "c": "APPROACH REF page 1",
+          "r": "Wind, temp, QNH, runway"
+        },
+        {
+          "c": "APPROACH REF page 2",
+          "r": "SEND VREF and VAPP to PFD"
+        },
+        {
+          "c": "ILS (if used)",
+          "r": "Course and frequency on ARR DATA, NAV1 on TUN page"
+        },
+        {
+          "c": "Minimums",
+          "r": "BARO minimums set"
+        },
+        {
+          "c": "Approach briefing",
+          "r": "Completed"
+        }
       ]
     },
     {
@@ -158,14 +423,40 @@
       "title": "Descent",
       "group": "Arrival",
       "items": [
-        { "c": "Top of descent", "r": "3 nm per 1,000 ft to lose", "n": "Example: 40,000 ft to lose = 120 nm." },
-        { "c": "Altitude preselect", "r": "Lower cleared altitude set first" },
-        { "c": "Descent mode", "r": "VNAV, FLC or VS", "sim": "If VNAV misbehaves, toggle it off and on. TOD can flash on the PFD during an approach." },
-        { "c": "Descent rate", "r": "Ground speed x 5 for 3°, max 3,000 fpm" },
-        { "c": "Transition level", "r": "Altimeters to QNH" },
-        { "c": "10,000 ft", "r": "250 KIAS, landing lights ON" },
-        { "c": "Below 250 KIAS", "r": "No steeper than 3° (about 1,250 fpm)" },
-        { "c": "Speed brakes", "r": "As needed, retract before landing" }
+        {
+          "c": "Top of descent",
+          "r": "3 nm per 1,000 ft to lose",
+          "n": "Example: 40,000 ft to lose = 120 nm."
+        },
+        {
+          "c": "Altitude preselect",
+          "r": "Lower cleared altitude set first"
+        },
+        {
+          "c": "Descent mode",
+          "r": "VNAV, FLC or VS",
+          "sim": "If VNAV misbehaves, toggle it off and on. TOD can flash on the PFD during an approach."
+        },
+        {
+          "c": "Descent rate",
+          "r": "Ground speed x 5 for 3°, max 3,000 fpm"
+        },
+        {
+          "c": "Transition level",
+          "r": "Altimeters to QNH"
+        },
+        {
+          "c": "10,000 ft",
+          "r": "250 KIAS, landing lights ON"
+        },
+        {
+          "c": "Below 250 KIAS",
+          "r": "No steeper than 3° (about 1,250 fpm)"
+        },
+        {
+          "c": "Speed brakes",
+          "r": "As needed, retract before landing"
+        }
       ]
     },
     {
@@ -173,25 +464,76 @@
       "title": "Approach",
       "group": "Arrival",
       "items": [
-        { "h": "Configuration" },
-        { "c": "Before the approach", "r": "200 KIAS or less" },
-        { "c": "Flaps 15", "r": "At or below 200 KIAS" },
-        { "c": "Gear DOWN", "r": "At or below 200 KIAS, 3 green" },
-        { "c": "By the FAF", "r": "160 KIAS or less (VAPP for precision)" },
-        { "c": "Flaps 35", "r": "At or below 160 KIAS" },
-        { "c": "Speed", "r": "VAPP (VREF + 7) plus half the headwind and gust, max +15 kt" },
-        { "h": "ILS" },
-        { "c": "NAV1", "r": "ILS frequency active, inbound course set" },
-        { "c": "NAV↕ (DCP)", "r": "PRESS: source FMS1 to LOC1" },
-        { "c": "APPR", "r": "PRESS once LOC1 is selected" },
-        { "warn": "There is no automatic FMS to LOC transfer. Forgetting NAV↕ is the most common ILS failure in the CJ4." },
-        { "h": "RNAV (GPS)" },
-        { "c": "NAV source", "r": "Stays FMS1 (don't press NAV↕)" },
-        { "c": "APPR", "r": "PRESS once established, check LPV or LNAV+V" },
-        { "h": "Final" },
-        { "c": "Autopilot", "r": "OFF no lower than 200 ft AGL" },
-        { "c": "Yaw damper", "r": "OFF before touchdown" },
-        { "sim": "Tight RNP turns can overshoot under autopilot. Hand-fly if needed." }
+        {
+          "h": "Configuration"
+        },
+        {
+          "c": "Before the approach",
+          "r": "200 KIAS or less"
+        },
+        {
+          "c": "Flaps 15",
+          "r": "At or below 200 KIAS"
+        },
+        {
+          "c": "Gear DOWN",
+          "r": "At or below 200 KIAS, 3 green"
+        },
+        {
+          "c": "By the FAF",
+          "r": "160 KIAS or less (VAPP for precision)"
+        },
+        {
+          "c": "Flaps 35",
+          "r": "At or below 160 KIAS"
+        },
+        {
+          "c": "Speed",
+          "r": "VAPP (VREF + 7) plus half the headwind and gust, max +15 kt"
+        },
+        {
+          "h": "ILS"
+        },
+        {
+          "c": "NAV1",
+          "r": "ILS frequency active, inbound course set"
+        },
+        {
+          "c": "NAV↕ (DCP)",
+          "r": "PRESS: source FMS1 to LOC1"
+        },
+        {
+          "c": "APPR",
+          "r": "PRESS once LOC1 is selected"
+        },
+        {
+          "warn": "There is no automatic FMS to LOC transfer. Forgetting NAV↕ is the most common ILS failure in the CJ4."
+        },
+        {
+          "h": "RNAV (GPS)"
+        },
+        {
+          "c": "NAV source",
+          "r": "Stays FMS1 (don't press NAV↕)"
+        },
+        {
+          "c": "APPR",
+          "r": "PRESS once established, check LPV or LNAV+V"
+        },
+        {
+          "h": "Final"
+        },
+        {
+          "c": "Autopilot",
+          "r": "OFF no lower than 200 ft AGL"
+        },
+        {
+          "c": "Yaw damper",
+          "r": "OFF before touchdown"
+        },
+        {
+          "sim": "Tight RNP turns can overshoot under autopilot. Hand-fly if needed."
+        }
       ]
     },
     {
@@ -199,12 +541,30 @@
       "title": "Landing and rollout",
       "group": "Arrival",
       "items": [
-        { "c": "Threshold", "r": "Throttles IDLE" },
-        { "c": "Touchdown", "r": "Mains first, lower nose" },
-        { "c": "Speed brakes / spoilers", "r": "EXTEND" },
-        { "c": "Brakes", "r": "As required", "n": "No thrust reversers." },
-        { "h": "Go-around" },
-        { "c": "Go-around", "r": "TO thrust, pitch up, flaps 15, positive rate gear UP" }
+        {
+          "c": "Threshold",
+          "r": "Throttles IDLE"
+        },
+        {
+          "c": "Touchdown",
+          "r": "Mains first, lower nose"
+        },
+        {
+          "c": "Speed brakes / spoilers",
+          "r": "EXTEND"
+        },
+        {
+          "c": "Brakes",
+          "r": "As required",
+          "n": "No thrust reversers."
+        },
+        {
+          "h": "Go-around"
+        },
+        {
+          "c": "Go-around",
+          "r": "TO thrust, pitch up, flaps 15, positive rate gear UP"
+        }
       ]
     },
     {
@@ -212,12 +572,30 @@
       "title": "After landing",
       "group": "Gate",
       "items": [
-        { "c": "Speed brakes", "r": "RETRACTED" },
-        { "c": "Flaps", "r": "0" },
-        { "c": "Trim", "r": "Reset" },
-        { "c": "Landing and strobe lights", "r": "OFF" },
-        { "c": "Taxi light", "r": "ON" },
-        { "c": "Transponder", "r": "STBY or as required" }
+        {
+          "c": "Speed brakes",
+          "r": "RETRACTED"
+        },
+        {
+          "c": "Flaps",
+          "r": "0"
+        },
+        {
+          "c": "Trim",
+          "r": "Reset"
+        },
+        {
+          "c": "Landing and strobe lights",
+          "r": "OFF"
+        },
+        {
+          "c": "Taxi light",
+          "r": "ON"
+        },
+        {
+          "c": "Transponder",
+          "r": "STBY or as required"
+        }
       ]
     },
     {
@@ -225,14 +603,38 @@
       "title": "Shutdown and secure",
       "group": "Gate",
       "items": [
-        { "c": "Parking brake", "r": "SET" },
-        { "c": "Throttles", "r": "IDLE" },
-        { "c": "L and R RUN/STOP", "r": "STOP" },
-        { "c": "Beacon", "r": "OFF" },
-        { "c": "Taxi and navigation lights", "r": "OFF" },
-        { "c": "Avionics master", "r": "OFF" },
-        { "c": "Standby flight display", "r": "OFF" },
-        { "c": "Battery switch", "r": "OFF" }
+        {
+          "c": "Parking brake",
+          "r": "SET"
+        },
+        {
+          "c": "Throttles",
+          "r": "IDLE"
+        },
+        {
+          "c": "L and R RUN/STOP",
+          "r": "STOP"
+        },
+        {
+          "c": "Beacon",
+          "r": "OFF"
+        },
+        {
+          "c": "Taxi and navigation lights",
+          "r": "OFF"
+        },
+        {
+          "c": "Avionics master",
+          "r": "OFF"
+        },
+        {
+          "c": "Standby flight display",
+          "r": "OFF"
+        },
+        {
+          "c": "Battery switch",
+          "r": "OFF"
+        }
       ]
     }
   ],
@@ -240,51 +642,138 @@
     {
       "title": "Speed limits",
       "rows": [
-        ["VMO below 8,000 ft", "260 KIAS"],
-        ["VMO 8,000 to 27,884 ft", "305 KIAS"],
-        ["MMO above 27,884 ft", "M0.77"],
-        ["VFE flaps 15", "200 KIAS"],
-        ["VFE flaps 35", "160 KIAS"],
-        ["VLE / gear operating", "200 KIAS"],
-        ["Min speed, sustained icing", "160 KIAS"]
+        [
+          "VMO below 8,000 ft",
+          "260 KIAS"
+        ],
+        [
+          "VMO 8,000 to 27,884 ft",
+          "305 KIAS"
+        ],
+        [
+          "MMO above 27,884 ft",
+          "M0.77"
+        ],
+        [
+          "VFE flaps 15",
+          "200 KIAS"
+        ],
+        [
+          "VFE flaps 35",
+          "160 KIAS"
+        ],
+        [
+          "VLE / gear operating",
+          "200 KIAS"
+        ],
+        [
+          "Min speed, sustained icing",
+          "160 KIAS"
+        ]
       ]
     },
     {
       "title": "Weights and fuel",
       "note": "Working Title figures. EASA lists 16,950 lb MTOW for earlier CJ4s, so check the sim's weight page.",
       "rows": [
-        ["Max ramp weight", "17,230 lb"],
-        ["Max takeoff weight", "17,110 lb"],
-        ["Max landing weight", "15,660 lb"],
-        ["Max zero fuel weight", "12,500 lb"],
-        ["Usable fuel", "5,828 lb (2,914 lb per side)"],
-        ["Max fuel imbalance", "200 lb"],
-        ["Max operating altitude", "45,000 ft"]
+        [
+          "Max ramp weight",
+          "17,230 lb"
+        ],
+        [
+          "Max takeoff weight",
+          "17,110 lb"
+        ],
+        [
+          "Max landing weight",
+          "15,660 lb"
+        ],
+        [
+          "Max zero fuel weight",
+          "12,500 lb"
+        ],
+        [
+          "Usable fuel",
+          "5,828 lb (2,914 lb per side)"
+        ],
+        [
+          "Max fuel imbalance",
+          "200 lb"
+        ],
+        [
+          "Max operating altitude",
+          "45,000 ft"
+        ]
       ]
     },
     {
       "title": "Typical profile",
       "rows": [
-        ["Takeoff flaps", "15"],
-        ["Initial pitch", "About 10° nose up"],
-        ["Flaps up", "V2 + 10"],
-        ["Climb", "240 KIAS / M0.64 in FLC, CLB detent"],
-        ["Cruise", "CRU detent, below M0.77"],
-        ["Descent planning", "3 nm per 1,000 ft, GS x 5 fpm for 3°"],
-        ["Landing flaps", "35"],
-        ["VAPP", "VREF + 7 (+ half headwind and gust, max 15)"]
+        [
+          "Takeoff flaps",
+          "15"
+        ],
+        [
+          "Initial pitch",
+          "About 10° nose up"
+        ],
+        [
+          "Flaps up",
+          "V2 + 10"
+        ],
+        [
+          "Climb",
+          "240 KIAS / M0.64 in FLC, CLB detent"
+        ],
+        [
+          "Cruise",
+          "CRU detent, below M0.77"
+        ],
+        [
+          "Descent planning",
+          "3 nm per 1,000 ft, GS x 5 fpm for 3°"
+        ],
+        [
+          "Landing flaps",
+          "35"
+        ],
+        [
+          "VAPP",
+          "VREF + 7 (+ half headwind and gust, max 15)"
+        ]
       ]
     },
     {
       "title": "Limits and rules of thumb",
       "rows": [
-        ["Max N1", "104.4%"],
-        ["Takeoff thrust", "5 min per start"],
-        ["Max tailwind landing", "10 kt"],
-        ["Demonstrated crosswind", "25 kt"],
-        ["AP engage", "Not below 300 ft AGL"],
-        ["AP disconnect", "No lower than 200 ft AGL"],
-        ["Approach minimums", "CAT I ILS / LPV, 200 ft minimum, BARO"]
+        [
+          "Max N1",
+          "104.4%"
+        ],
+        [
+          "Takeoff thrust",
+          "5 min per start"
+        ],
+        [
+          "Max tailwind landing",
+          "10 kt"
+        ],
+        [
+          "Demonstrated crosswind",
+          "25 kt"
+        ],
+        [
+          "AP engage",
+          "Not below 300 ft AGL"
+        ],
+        [
+          "AP disconnect",
+          "No lower than 200 ft AGL"
+        ],
+        [
+          "Approach minimums",
+          "CAT I ILS / LPV, 200 ft minimum, BARO"
+        ]
       ]
     }
   ],

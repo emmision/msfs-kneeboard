@@ -42,6 +42,30 @@
     return { done, total: ids.length, complete: ids.length > 0 && done === ids.length };
   }
 
+  /* ---------- Version ---------- */
+  const V = self.KB_VERSION || { version: '0.0.0', date: '', build: 'unknown', changes: [] };
+  const fmtDate = (iso) => {
+    if (!iso) return '';
+    const d = new Date(`${iso}T12:00:00`);
+    return isNaN(d) ? iso : new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' }).format(d);
+  };
+
+  async function checkForUpdate() {
+    if (!navigator.onLine) return toast('You are offline. Connect to check for updates.');
+    try {
+      const res = await fetch(`version.js?check=${Date.now()}`, { cache: 'no-store' });
+      const text = await res.text();
+      const latest = (text.match(/version:\s*'([^']+)'/) || [])[1];
+      if (latest && latest !== V.version) {
+        const reg = await navigator.serviceWorker?.getRegistration();
+        reg && reg.update();
+        toast(`Version ${latest} is available.`, 'Update now', () => location.reload());
+      } else {
+        toast(`You're on the latest version (${V.version}).`);
+      }
+    } catch { toast("Couldn't check for updates. Try again later."); }
+  }
+
   /* ---------- Utilities ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const icon = (id, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -391,7 +415,7 @@
         ${secs.length ? secs.map((s) => `
           <h2 class="tips-title">${esc(s.title)}</h2>
           <ul class="tips">${(s.items || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`).join('') : '<p class="empty">No sim tips for this aircraft yet.</p>'}
-        ${pack.updated ? `<p class="disclaimer">Pack updated ${esc(pack.updated)}.</p>` : ''}
+        <p class="disclaimer">Pack v${esc(pack.version || '1.0.0')}${pack.updated ? `, updated ${esc(fmtDate(pack.updated))}` : ''}. App v${esc(V.version)}.</p>
       </div>`;
     focusView();
   }
@@ -417,7 +441,7 @@
                   <span class="choice__text">
                     <span class="choice__title">${esc(p.name)}</span>
                     <span class="choice__sub">${esc(p.variant || '')}</span>
-                    <span class="choice__meta">${imported ? 'Added by you' : 'Built in'}</span>
+                    <span class="choice__meta">${imported ? 'Added by you' : 'Built in'}, pack v${esc(p.version || '1.0.0')}${p.updated ? `, ${esc(fmtDate(p.updated))}` : ''}</span>
                   </span>
                 </label>
                 ${imported ? `<button type="button" class="icon-button icon-button--outlined" data-remove="${esc(id)}" aria-label="Remove ${esc(p.name)}">${icon('trash')}</button>` : ''}
@@ -490,6 +514,7 @@
   }
 
   function renderSettings() {
+    const pack = currentPack();
     const seg = (name, legend, opts, val) => `
       <fieldset>
         <legend>${legend}</legend>
@@ -512,11 +537,29 @@
           <input type="checkbox" role="switch" class="switch" id="wakeToggle" ${state.wake ? 'checked' : ''} ${wakeSupported ? '' : 'disabled'}>
         </div>
         <h2 class="section-title">About</h2>
-        <p class="hint">Kneeboard works offline once installed. Progress and added aircraft are stored on this phone only.</p>
+        <table class="ref-table" aria-label="App version">
+          <tbody>
+            <tr><th scope="row">Version</th><td>${esc(V.version)}</td></tr>
+            <tr><th scope="row">Released</th><td>${esc(fmtDate(V.date))}</td></tr>
+            <tr><th scope="row">Build</th><td translate="no">${esc(V.build)}</td></tr>
+            <tr><th scope="row">Aircraft pack</th><td>${pack ? `${esc(pack.name)} v${esc(pack.version || '1.0.0')}` : 'None selected'}</td></tr>
+          </tbody>
+        </table>
+        <div class="button-row"><button type="button" class="btn" id="checkUpdate">${icon('reset')} Check for updates</button></div>
+        <p class="hint" style="margin-top:12px">Kneeboard works offline once installed. Progress and added aircraft are stored on this phone only.</p>
+        <details class="panel">
+          <summary>${icon('list')}What's new</summary>
+          <div class="panel__body">
+            ${(V.changes || []).map((c) => `
+              <h3 class="changelog__title">Version ${esc(c.version)} <span class="changelog__date">${esc(fmtDate(c.date))}</span></h3>
+              <ul class="changelog">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`).join('')}
+          </div>
+        </details>
       </div>`;
     main.querySelectorAll('input[name="theme"]').forEach((r) => r.addEventListener('change', () => { state.theme = r.value; save(); applyPrefs(); }));
     main.querySelectorAll('input[name="text"]').forEach((r) => r.addEventListener('change', () => { state.text = r.value; save(); applyPrefs(); }));
     document.getElementById('wakeToggle').addEventListener('change', (e) => { state.wake = e.target.checked; save(); applyWake(); });
+    document.getElementById('checkUpdate').addEventListener('click', checkForUpdate);
     focusView();
   }
 
@@ -552,6 +595,10 @@
   boot();
 
   if ('serviceWorker' in navigator) {
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController) toast('A new version is ready.', 'Reload', () => location.reload());
+    });
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 })();
