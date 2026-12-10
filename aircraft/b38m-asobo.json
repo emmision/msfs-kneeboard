@@ -248,7 +248,8 @@
         {
           "c": "TAKEOFF REF",
           "r": "Flaps, CG / trim, V-speeds selected EXEC",
-          "n": "Flaps 5 is a common default. Select V1, VR, V2 so the bugs appear on the PFD."
+          "n": "Flaps 5 is a common default. Enter CG to get the TRIM value. Select V1, VR, V2 so the bugs appear on the PFD.",
+          "sim": "If TRIM stays blank, enter the CG manually: the EFB may not send weight and balance. As a fallback, about 5 units suits a mid CG with flaps 5 (verify against the green band)."
         },
         {
           "h": "MCP"
@@ -295,7 +296,8 @@
         },
         {
           "c": "Stabiliser trim",
-          "r": "Set takeoff units from TAKEOFF REF"
+          "r": "Set takeoff units from TAKEOFF REF",
+          "n": "From the CDU TAKEOFF REF page: enter the CG (%MAC, from the SimBrief OFP or EFB loadsheet) and the FMC shows TRIM in units. Set it with the trim switches until the stab trim indicator matches, inside the green band."
         },
         {
           "c": "APU",
@@ -560,7 +562,8 @@
         },
         {
           "c": "Stabiliser trim",
-          "r": "___ units"
+          "r": "___ units (TAKEOFF REF)",
+          "n": "From the CDU TAKEOFF REF page: enter the CG (%MAC, from the SimBrief OFP or EFB loadsheet) and the FMC shows TRIM in units. Set it with the trim switches until the stab trim indicator matches, inside the green band."
         },
         {
           "h": "Lining up"

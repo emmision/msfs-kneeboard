@@ -1,5 +1,5 @@
 /* Offline cache. Bump VERSION on every release so phones pick up changes. */
-const VERSION = 'kb-2026-12-10-5';
+const VERSION = 'kb-2026-12-10-6';
 const ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'fonts/b612-latin-400-normal.woff2', 'fonts/b612-latin-700-normal.woff2',
