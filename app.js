@@ -20,7 +20,10 @@
     catch { return structuredClone(fallback); }
   }
   function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
-  function savePacks() { localStorage.setItem(PACKS_KEY, JSON.stringify(importedPacks)); }
+  function savePacks() {
+    try { localStorage.setItem(PACKS_KEY, JSON.stringify(importedPacks)); return true; }
+    catch { return false; }
+  }
 
   const allPacks = () => Object.assign({}, builtInPacks, importedPacks);
   const currentPack = () => allPacks()[state.aircraftId] || null;
@@ -93,24 +96,34 @@
     else if (!/^[a-z0-9-]+$/.test(p.id)) errs.push('"id" can only use lowercase letters, numbers and hyphens.');
     if (!p.name) errs.push('Missing "name", for example "Daher TBM 930".');
     if (!Array.isArray(p.phases) || p.phases.length === 0) errs.push('Missing "phases": add at least one phase with items.');
-    else p.phases.forEach((ph, n) => {
+    else {
+      const seen = new Set();
+      p.phases.forEach((ph) => { if (ph && ph.id) { if (seen.has(ph.id)) errs.push(`Two phases share the id "${ph.id}". Each phase needs its own id.`); seen.add(ph.id); } });
+    }
+    if (Array.isArray(p.phases)) p.phases.forEach((ph, n) => {
       const where = `Phase ${n + 1}${ph && ph.title ? ` ("${ph.title}")` : ''}`;
       if (!ph || !ph.id) errs.push(`${where} needs an "id".`);
       if (!ph || !ph.title) errs.push(`${where} needs a "title".`);
       if (!ph || !Array.isArray(ph.items)) errs.push(`${where} needs an "items" list.`);
       else ph.items.forEach((it, k) => {
+        if (!it || typeof it !== 'object' || Array.isArray(it)) { errs.push(`${where}, item ${k + 1} is not an object.`); return; }
         if ('c' in it && !('r' in it)) errs.push(`${where}, item ${k + 1}: "${it.c}" has no response ("r").`);
       });
     });
     if (p.reference && !Array.isArray(p.reference)) errs.push('"reference" must be a list of sections.');
+    else (p.reference || []).forEach((sec, n) => {
+      if (!sec || !Array.isArray(sec.rows) || sec.rows.some((r) => !Array.isArray(r) || r.length < 2)) errs.push(`Reference section ${n + 1} needs "rows" as a list of [label, value] pairs.`);
+    });
     if (p.notes && !Array.isArray(p.notes)) errs.push('"notes" must be a list of sections.');
+    else (p.notes || []).forEach((sec, n) => { if (!sec || !Array.isArray(sec.items)) errs.push(`Notes section ${n + 1} needs an "items" list.`); });
     return errs;
   }
 
   /* ---------- Router ---------- */
   function route() {
     const parts = (location.hash.replace(/^#\/?/, '') || 'checklist').split('/');
-    const [view, arg] = parts;
+    const view = parts[0];
+    const arg = parts[1] ? decodeURIComponent(parts[1]) : undefined;
     const pack = currentPack();
     if (!pack && view !== 'aircraft' && view !== 'settings') return go('#/aircraft');
 
@@ -458,7 +471,12 @@
       if (errs.length) return showErrors(errs);
       if (builtInPacks[pack.id]) return showErrors([`"${pack.id}" is a built-in aircraft. Change the pack's "id" to add it as a separate aircraft.`]);
       const replacing = !!importedPacks[pack.id];
-      importedPacks[pack.id] = pack; savePacks();
+      const previous = importedPacks[pack.id];
+      importedPacks[pack.id] = pack;
+      if (!savePacks()) {
+        if (previous) importedPacks[pack.id] = previous; else delete importedPacks[pack.id];
+        return showErrors(['The phone ran out of storage space for aircraft packs. Remove an aircraft you no longer use, then try again.']);
+      }
       state.aircraftId = pack.id; save();
       renderAircraft();
       updateAppbar();

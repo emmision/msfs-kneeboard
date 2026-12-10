@@ -1,5 +1,5 @@
 /* Offline cache. Bump VERSION on every release so phones pick up changes. */
-const VERSION = 'kb-2026-12-10-1';
+const VERSION = 'kb-2026-12-10-2';
 const ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'fonts/b612-latin-400-normal.woff2', 'fonts/b612-latin-700-normal.woff2',
@@ -29,6 +29,7 @@ self.addEventListener('fetch', (e) => {
         caches.open(VERSION).then((c) => c.put(e.request, copy));
         return res;
       })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match('index.html')))
+      .catch(() => caches.match(e.request, { ignoreSearch: true })
+        .then((r) => r || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error())))
   );
 });
