@@ -36,9 +36,9 @@ See `aircraft/TEMPLATE.json`. Items inside a phase:
 
 ## Versions
 
-- **App:** `version.js` is the single source. To release: bump `version` (semver), set `date`, add a line to `changes`, commit, then tag `vX.Y.Z`. The service worker reads it, so phones refresh their offline cache, and the deploy stamps the commit id as `build`.
+- **App:** `version.js` is the single source. To release: bump `version` (semver), set `date`, add a line to `changes`, commit, then tag `vX.Y.Z`. The service worker reads it, so phones refresh their offline cache.
 - **Aircraft packs:** each pack has its own `version` and `updated`. Bump the pack version when its content changes.
-- Settings > About shows the app version, release date, build and current pack version, plus a "What's new" changelog and a "Check for updates" button. When a new version installs in the background, the app offers a Reload.
+- Settings > About shows the app version, release date and current pack version, plus a "What's new" changelog and a "Check for updates" button. When a new version installs in the background, the app offers a Reload.
 
 ## Credits
 

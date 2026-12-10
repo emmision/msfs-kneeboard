@@ -1,6 +1,6 @@
 /* Offline cache. The version comes from version.js, so a release only edits that file. */
 importScripts('version.js');
-const VERSION = `kb-${self.KB_VERSION.version}-${self.KB_VERSION.build}`;
+const VERSION = `kb-${self.KB_VERSION.version}`;
 const ASSETS = [
   './', 'index.html', 'version.js', 'styles.css', 'app.js', 'manifest.webmanifest',
   'fonts/b612-latin-400-normal.woff2', 'fonts/b612-latin-700-normal.woff2',

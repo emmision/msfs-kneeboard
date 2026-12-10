@@ -43,7 +43,7 @@
   }
 
   /* ---------- Version ---------- */
-  const V = self.KB_VERSION || { version: '0.0.0', date: '', build: 'unknown', changes: [] };
+  const V = self.KB_VERSION || { version: '0.0.0', date: '', changes: [] };
   const fmtDate = (iso) => {
     if (!iso) return '';
     const d = new Date(`${iso}T12:00:00`);
@@ -541,7 +541,6 @@
           <tbody>
             <tr><th scope="row">Version</th><td>${esc(V.version)}</td></tr>
             <tr><th scope="row">Released</th><td>${esc(fmtDate(V.date))}</td></tr>
-            <tr><th scope="row">Build</th><td translate="no">${esc(V.build)}</td></tr>
             <tr><th scope="row">Aircraft pack</th><td>${pack ? `${esc(pack.name)} v${esc(pack.version || '1.0.0')}` : 'None selected'}</td></tr>
           </tbody>
         </table>
