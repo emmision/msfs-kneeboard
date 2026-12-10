@@ -133,6 +133,7 @@
     });
 
     const views = { checklist: arg ? () => renderPhase(pack, arg) : () => renderOverview(pack), reference: () => renderReference(pack), tips: () => renderTips(pack), aircraft: renderAircraft, settings: renderSettings };
+    document.documentElement.style.removeProperty('--sticky-top');
     (views[view] || views.checklist)();
     updateAppbar();
   }
@@ -286,6 +287,8 @@
       setChecked(pack, phase, +cb.dataset.index, cb.checked, false);
     });
     refreshPhase(pack, phase, next, idx);
+    const head = main.querySelector('.phase-head');
+    document.documentElement.style.setProperty('--sticky-top', `${document.querySelector('.appbar').offsetHeight + head.offsetHeight}px`);
     focusView('h1');
     window.scrollTo(0, 0);
   }
@@ -515,6 +518,12 @@
     document.getElementById('wakeToggle').addEventListener('change', (e) => { state.wake = e.target.checked; save(); applyWake(); });
     focusView();
   }
+
+  /* Keep the focused control clear of sticky and fixed bars (WCAG 2.4.11). */
+  main.addEventListener('focusin', (e) => {
+    const target = e.target.closest('.item, .choice') || e.target;
+    if (target) target.scrollIntoView({ block: 'nearest' });
+  });
 
   /* ---------- Boot ---------- */
   document.getElementById('aircraftButton').addEventListener('click', () => go('#/aircraft'));

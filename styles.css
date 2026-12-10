@@ -514,3 +514,29 @@ details.panel > .panel__body { padding: 16px; }
 }
 
 body:has(.actionbar) .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 92px); }
+
+/* Keep keyboard focus clear of the sticky header and fixed bars (WCAG 2.4.11). */
+html {
+  scroll-padding-top: calc(var(--sticky-top, var(--appbar-h)) + 12px);
+  scroll-padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--sticky-bottom, 0px) + 12px);
+}
+html:has(.actionbar) { --sticky-bottom: 84px; }
+
+/* Short screens (landscape phone): free up the viewport. */
+@media (max-height: 560px) {
+  .phase-head { position: static; }
+  .appbar { position: static; }
+  html { scroll-padding-top: 12px; }
+}
+
+/* Pressed feedback for touch. */
+.phase-link:active, .item__label:active, .choice:active, .tabbar__item:active, .icon-button:active, .back-link:active { background: var(--surface-3); }
+.item__label:active:has(.item__check:checked) { background: var(--done-soft); filter: brightness(1.15); }
+@media (max-height: 560px) {
+  :root { --tabbar-h: 56px; }
+  .tabbar { padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
+  .tabbar__item { flex-direction: row; gap: 8px; min-height: 48px; }
+  .actionbar { padding: 6px; }
+  .actionbar .btn { min-height: 48px; }
+  html:has(.actionbar) { --sticky-bottom: 72px; }
+}
